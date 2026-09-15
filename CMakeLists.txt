@@ -4,6 +4,10 @@ project(sedg14 VERSION 0.1.0 LANGUAGES C)
 include(CTest)
 enable_testing()
 
+add_executable(multi 
+    multi.c
+)
+
 add_executable(sedg14 main.c 
     "Snippets/00. includes/array/array.c"
     "Snippets/00. includes/node DLL/nodeDLL.c"
@@ -59,3 +63,4 @@ add_executable(sedg14 main.c
     "Snippets/23. sort/23. qsort.c"
 )
 
+target_link_libraries(sedg14 m) # Link libmath
