@@ -56,7 +56,7 @@ none stackArrayDeinit(struct stackArray *stack){
 
 none stackArrayPushInt(struct stackArray *stack, i32 v){
     #ifdef __linux__
-    pthread_mutex_lock(&stack->dataMutex);
+    int result = pthread_mutex_lock(&stack->dataMutex);
     #endif
     
     if(stack->p == stack->currentSize){
@@ -68,7 +68,7 @@ none stackArrayPushInt(struct stackArray *stack, i32 v){
 
     #ifdef __linux__
     pthread_cond_signal(&stack->hasDataCondVar);
-    pthread_mutex_unlock(&stack->dataMutex);
+    result = pthread_mutex_unlock(&stack->dataMutex);
     #endif
 }
 
@@ -99,7 +99,7 @@ i32 stackArrayPopInt(struct stackArray *stack){
     if(stackArrayIsEmpty(stack))
         pthread_cond_wait(&stack->hasDataCondVar, &stack->dataMutex);
 
-    pthread_mutex_lock(&stack->dataMutex);
+    pthread_mutex_trylock(&stack->dataMutex);
     #endif
 
     i32 value = stack->data.integer[--stack->p];
