@@ -10,18 +10,19 @@
 
 struct stackArray stack;
 
+enum {noOfElems = 8};
+
 /* ******************************************************************************** */
 
 none* producer(void *){
-    stackArrayPushInt(&stack, 3);
-    stackArrayPushInt(&stack, 5);
-    stackArrayPushInt(&stack, 7);
+    for(int i = 0; i < noOfElems; i++)
+        stackArrayPushInt(&stack, i*3);
 }
 
 /* ******************************************************************************** */
 
 none* consumer(void *){
-    for(int i = 0; i < 3; i++){
+    for(int i = 0; i < noOfElems; i++){
         i32 x = stackArrayPopInt(&stack);
         printf("%d\n", x);
     }
