@@ -4,12 +4,37 @@
 
 /* ******************************************************************************** */
 
-#include "Snippets/00. includes/standardTypes.h"
+#include "Snippets/12. stack/12. stackArray.h"
+
+/* ******************************************************************************** */
+
+struct stackArray stack;
+
+/* ******************************************************************************** */
+
+none* producer(void *){
+
+}
+
+/* ******************************************************************************** */
+
+none* consumer(void *){
+
+}
 
 /* ******************************************************************************** */
 
 i32 main(){
-    printf("Multi threading.\n");
+    stack = stackArrayInit(STACK_TYPE_INT, 16);
+
+    pthread_t prod;
+    pthread_t cons;
+
+    pthread_create(&prod, NULL, producer, NULL);
+    pthread_create(&cons, NULL, consumer, NULL);
+
+    pthread_join(prod, NULL);
+    pthread_join(cons, NULL);
 }
 
 /* ******************************************************************************** */

@@ -6,6 +6,7 @@ enable_testing()
 
 add_executable(multi 
     multi.c
+    "Snippets/12. stack/12. stackArray.c"
 )
 
 add_executable(sedg14 main.c 
