@@ -13,7 +13,7 @@ struct queueLL queueLLInit(){
 
 /* ******************************************************************************** */
 
-void queueLLPutInt(struct queueLL *queue, int value){
+void queueLLPut(struct queueLL *queue, int value){
     struct node *item = nodeAlloc();
     struct node **p = &queue->head;
 
@@ -30,7 +30,7 @@ void queueLLPutInt(struct queueLL *queue, int value){
 
 /* ******************************************************************************** */
 
-struct node* queueLLGetNode(struct queueLL *queue){
+struct node* queueLLGet(struct queueLL *queue){
     struct node *item = queue->head;
 
     queue->head = queue->head->next;

@@ -23,11 +23,11 @@ struct queueLL queueLLInit();
 
 /* ******************************************************************************** */
 
-void queueLLPutInt(struct queueLL*, int);
+void queueLLPut(struct queueLL*, int);
 
 /* ******************************************************************************** */
 
-struct node* queueLLGetNode(struct queueLL*);
+struct node* queueLLGet(struct queueLL*);
 
 /* ******************************************************************************** */
 
