@@ -13,10 +13,11 @@ struct stackArray stackArrayInit(enum stackType type, int size){
 
     switch(type){
         case STACK_TYPE_INT:
-            stack.data.integer = heapAllocSized(int, size);
+            stack.data.integer = (int*)malloc(size * sizeof(int));
             break;
         case STACK_TYPE_TREE_NODE:
-            stack.data.treeNode = heapAllocArray(struct treeNode, size);
+            stack.data.treeNode = 
+                (struct treeNode**)malloc(size * sizeof(struct treeNode));
             break;
     }
 
@@ -61,7 +62,8 @@ void stackArrayPushInt(struct stackArray *stack, int v){
     
     if(stack->p == stack->currentSize){
         stack->currentSize += stack->chunkSize;
-        heapRealloc(int, stack->data.integer, stack->currentSize);
+        stack->data.integer = 
+            (int*)realloc(stack->data.integer, stack->currentSize * sizeof(int));
     }
 
     stack->data.integer[stack->p++] = v;
@@ -81,7 +83,10 @@ void stackArrayPushTreeNode(struct stackArray *stack, struct treeNode *tnode){
     
     if(stack->p == stack->currentSize){
         stack->currentSize += stack->chunkSize;
-        heapArrayRealloc(struct treeNode, stack->data.treeNode, stack->currentSize);
+        stack->data.treeNode = (struct treeNode**)realloc(
+            stack->data.treeNode,
+            stack->currentSize * sizeof(stack->data.treeNode
+        ));
     }
 
     stack->data.treeNode[stack->p++] = tnode;
