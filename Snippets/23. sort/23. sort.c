@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-none bubbleSort(i32 array[], i32 size){
-    i32 temp;
+void bubbleSort(int array[], int size){
+    int temp;
 
-    for(i32 i = size; i >= 1; i--)
-        for(i32 j = 0; j <= i; j++)
+    for(int i = size; i >= 1; i--)
+        for(int j = 0; j <= i; j++)
             if(array[j-1] > array[j]){
                 temp = array[j-1];
                 array[j-1] = array[j];
@@ -18,14 +18,14 @@ none bubbleSort(i32 array[], i32 size){
 
 /* ******************************************************************************** */
 
-none selectionSort(i32 array[], i32 size){
-    i32 min;
-    i32 temp;
+void selectionSort(int array[], int size){
+    int min;
+    int temp;
 
-    for(i32 i = 0; i < size; i++){
+    for(int i = 0; i < size; i++){
         min = i;
 
-        for(i32 k = i; k < size; k++)
+        for(int k = i; k < size; k++)
             if(array[k] < array[min])
                 min = k;
 

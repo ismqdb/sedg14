@@ -18,7 +18,7 @@ struct list listInit(){
 
 /* ******************************************************************************** */
 
-none listDeleteNext(struct node *t){
+void listDeleteNext(struct node *t){
     struct node *x = t->next;
     t->next = t->next->next;
     nodeDealloc(x);
@@ -26,7 +26,7 @@ none listDeleteNext(struct node *t){
 
 /* ******************************************************************************** */
 
-struct node* listInsertAfter(i32 v, struct node *t){
+struct node* listInsertAfter(int v, struct node *t){
     if(t == NULL)
         return NULL;
 
@@ -50,7 +50,7 @@ struct node* listMoveNextToFront(struct list *list, struct node *t){
 
 /* ******************************************************************************** */
 
-none listExchange(struct node *t, struct node *u){
+void listExchange(struct node *t, struct node *u){
     struct node *temp = t->next;
     
     t->next = t->next->next;

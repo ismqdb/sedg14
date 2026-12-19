@@ -5,51 +5,51 @@
 /* ******************************************************************************** */
 
 struct array getPostfix(){
-    u8 c;
+    char c;
     struct stackLL stack = stackLLInit();
 
     struct array array = createArray(ARRAY_TYPE_INT);
 
     while(1){
-        i32 readResult = scanf("%1c", &c);
+        int readResult = scanf("%1c", &c);
         if(readResult == EOF || c == '\n')
             break;
 
         if(c == ')'){
-            arrayInsert_i32(&array, (u8)stackLLPopInt(&stack));
+            arrayInsert_int(&array, (char)stackLLPopInt(&stack));
         }
 
         if(c == '+')
-            stackLLPushInt(&stack, (i32)c);
+            stackLLPushInt(&stack, (int)c);
 
         if(c == '*')
-            stackLLPushInt(&stack, (i32)c);
+            stackLLPushInt(&stack, (int)c);
 
         while(c >= '0' && c <= '9'){
-            arrayInsert_i32(&array, c);
+            arrayInsert_int(&array, c);
             scanf("%1c", &c);
         }
 
         if(c != '(')
-            arrayInsert_i32(&array, ' ');
+            arrayInsert_int(&array, ' ');
             
     }
 
     while(!stackLLIsEmpty(&stack))
-        arrayInsert_i32(&array, (u8)stackLLPopInt(&stack));
+        arrayInsert_int(&array, (char)stackLLPopInt(&stack));
 
     return array;
 }
 
 /* ******************************************************************************** */
 
-i32 evaluate(struct array *array){
-    u8 c;
-    i32 x;
-    i32 sum = 0;
+int evaluate(struct array *array){
+    char c;
+    int x;
+    int sum = 0;
 
     struct stackLL stack = stackLLInit();
-    for(i32 i = 0; i < array->size; i++){
+    for(int i = 0; i < array->size; i++){
         c = array->elems.i[i];
 
         if(c == ' ')

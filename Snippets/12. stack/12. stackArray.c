@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-struct stackArray stackArrayInit(enum stackType type, i32 size){
+struct stackArray stackArrayInit(enum stackType type, int size){
     struct stackArray stack;
 
     stack.currentSize = 0;
@@ -13,7 +13,7 @@ struct stackArray stackArrayInit(enum stackType type, i32 size){
 
     switch(type){
         case STACK_TYPE_INT:
-            stack.data.integer = heapAllocSized(i32, size);
+            stack.data.integer = heapAllocSized(int, size);
             break;
         case STACK_TYPE_TREE_NODE:
             stack.data.treeNode = heapAllocArray(struct treeNode, size);
@@ -34,7 +34,7 @@ struct stackArray stackArrayInit(enum stackType type, i32 size){
 
 /* ******************************************************************************** */
 
-none stackArrayDeinit(struct stackArray *stack){
+void stackArrayDeinit(struct stackArray *stack){
     stack->p = 0;
 
     switch(stack->type){
@@ -54,14 +54,14 @@ none stackArrayDeinit(struct stackArray *stack){
 
 /* ******************************************************************************** */
 
-none stackArrayPushInt(struct stackArray *stack, i32 v){
+void stackArrayPushInt(struct stackArray *stack, int v){
     #ifdef __linux__
     int result = pthread_mutex_lock(&stack->dataMutex);
     #endif
     
     if(stack->p == stack->currentSize){
         stack->currentSize += stack->chunkSize;
-        heapRealloc(i32, stack->data.integer, stack->currentSize);
+        heapRealloc(int, stack->data.integer, stack->currentSize);
     }
 
     stack->data.integer[stack->p++] = v;
@@ -74,7 +74,7 @@ none stackArrayPushInt(struct stackArray *stack, i32 v){
 
 /* ******************************************************************************** */
 
-none stackArrayPushTreeNode(struct stackArray *stack, struct treeNode *tnode){
+void stackArrayPushTreeNode(struct stackArray *stack, struct treeNode *tnode){
     #ifdef __linux__
     pthread_mutex_lock(&stack->dataMutex);
     #endif
@@ -94,7 +94,7 @@ none stackArrayPushTreeNode(struct stackArray *stack, struct treeNode *tnode){
 
 /* ******************************************************************************** */
 
-i32 stackArrayPopInt(struct stackArray *stack){
+int stackArrayPopInt(struct stackArray *stack){
     #ifdef __linux__
     if(stackArrayIsEmpty(stack))
         pthread_cond_wait(&stack->hasDataCondVar, &stack->dataMutex);
@@ -102,7 +102,7 @@ i32 stackArrayPopInt(struct stackArray *stack){
     pthread_mutex_trylock(&stack->dataMutex);
     #endif
 
-    i32 value = stack->data.integer[--stack->p];
+    int value = stack->data.integer[--stack->p];
 
     #ifdef __linux__
     pthread_mutex_unlock(&stack->dataMutex);
@@ -132,11 +132,11 @@ struct treeNode* stackArrayPopTreeNode(struct stackArray *stack){
 
 /* ******************************************************************************** */
 
-i32 stackArrayIsEmpty(struct stackArray *stack){
+int stackArrayIsEmpty(struct stackArray *stack){
     #ifdef __linux__
     pthread_mutex_lock(&stack->ptrMutex);
     #endif
-    i32 empty = !stack->p;
+    int empty = !stack->p;
 
     #ifdef __linux__
     pthread_mutex_unlock(&stack->ptrMutex);
@@ -147,11 +147,11 @@ i32 stackArrayIsEmpty(struct stackArray *stack){
 
 /* ******************************************************************************** */
 
-i32 stackArraySize(struct stackArray *stack){
+int stackArraySize(struct stackArray *stack){
     #ifdef __linux__
     pthread_mutex_lock(&stack->dataMutex);
     #endif
-    i32 size = stack->p > 0 ? stack->p - 1 : 0;
+    int size = stack->p > 0 ? stack->p - 1 : 0;
 
     #ifdef __linux__
     pthread_mutex_unlock(&stack->dataMutex);

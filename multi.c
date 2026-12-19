@@ -14,23 +14,23 @@ enum {noOfElems = 8};
 
 /* ******************************************************************************** */
 
-none* producer(void *){
+void* producer(void *){
     for(int i = 0; i < noOfElems; i++)
         stackArrayPushInt(&stack, i*3);
 }
 
 /* ******************************************************************************** */
 
-none* consumer(void *){
+void* consumer(void *){
     for(int i = 0; i < noOfElems; i++){
-        i32 x = stackArrayPopInt(&stack);
+        int x = stackArrayPopInt(&stack);
         printf("%d\n", x);
     }
 }
 
 /* ******************************************************************************** */
 
-i32 main(){
+int main(){
     stack = stackArrayInit(STACK_TYPE_INT, 16);
 
     pthread_t prod;

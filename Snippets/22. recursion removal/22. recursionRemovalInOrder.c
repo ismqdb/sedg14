@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-none inOrderRR0(struct treeNode *t){
+void inOrderRR0(struct treeNode *t){
     if(t != NULL){
         inOrderRR0(t->left);
         visitTreeNode(t);
@@ -14,7 +14,7 @@ none inOrderRR0(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none inOrderRR1(struct treeNode *t){
+void inOrderRR1(struct treeNode *t){
     struct stackArray stack = stackArrayInit(STACK_TYPE_TREE, 50);
 
     l:

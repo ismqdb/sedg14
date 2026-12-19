@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-struct point makePoint(i32 x, i32 y){
+struct point makePoint(int x, int y){
     assert(x >= 0);
     assert(y >= 0);
 
@@ -14,7 +14,7 @@ struct point makePoint(i32 x, i32 y){
 
 /* ******************************************************************************** */
 
-i32 isSamePoint(struct point *pt1, struct point *pt2){
+int isSamePoint(struct point *pt1, struct point *pt2){
     return pt1->x == pt2->x && pt1->y == pt2->y;
 }
 
@@ -29,13 +29,13 @@ struct point *middlePoint(struct point *pt1, struct point *pt2){
 
 /* ******************************************************************************** */
 
-none drawPoint(struct point *pt){
+void drawPoint(struct point *pt){
     
 }
 
 /* ******************************************************************************** */
 
-none lineSegment(struct point *pt1, struct point *pt2){
+void lineSegment(struct point *pt1, struct point *pt2){
     if(!isSamePoint(pt1, pt2)){
         struct point *m = middlePoint(pt1, pt2);
         drawPoint(m);

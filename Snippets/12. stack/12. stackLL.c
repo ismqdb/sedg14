@@ -19,7 +19,7 @@ struct stackLL stackLLInit(){
 
 /* ******************************************************************************** */
 
-none stackLLPushInt(struct stackLL *stack, i32 v){
+void stackLLPushInt(struct stackLL *stack, int v){
     struct node *t = nodeAlloc();
     t->key = v;
     t->next = stack->head->next;
@@ -28,8 +28,8 @@ none stackLLPushInt(struct stackLL *stack, i32 v){
 
 /* ******************************************************************************** */
 
-i32 stackLLPopInt(struct stackLL *stack){
-    i32 x;
+int stackLLPopInt(struct stackLL *stack){
+    int x;
     struct node *t = stack->head->next;
     stack->head->next = t->next;
     x = t->key;
@@ -39,7 +39,7 @@ i32 stackLLPopInt(struct stackLL *stack){
 
 /* ******************************************************************************** */
 
-i32 stackLLIsEmpty(struct stackLL *stack){
+int stackLLIsEmpty(struct stackLL *stack){
     return stack->head->next == stack->tail;
 }
 

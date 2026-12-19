@@ -14,7 +14,7 @@
 /* ******************************************************************************** */
 
 struct treeNode {
-    u8 info;
+    char info;
     struct treeNode* left;
     struct treeNode* right;
 };
@@ -23,36 +23,36 @@ struct treeNode {
 
 struct tnodePair {
     struct treeNode *node;
-    i32 index;
+    int index;
 };
 
 /* ******************************************************************************** */
 
 struct treeNode* treeNodeInit();
-struct treeNode* treeNodeInitChar(u8);
+struct treeNode* treeNodeInitChar(char);
 
 /* ******************************************************************************** */
 
-none treeNodeDeinit(struct treeNode*);
+void treeNodeDeinit(struct treeNode*);
 
 /* ******************************************************************************** */
 
-i32 binaryTreeDrawRecursive(struct treeNode*, struct tnodePair**, i32, i32);
+int binaryTreeDrawRecursive(struct treeNode*, struct tnodePair**, int, int);
 
 /* ******************************************************************************** */
 
-none externalPathLenTreeNode(struct treeNode*, i32, i32*);
+void externalPathLenTreeNode(struct treeNode*, int, int*);
 
 /* ******************************************************************************** */
 
-i32 binaryTreeDrawRecursiveDriver();
+int binaryTreeDrawRecursiveDriver();
 
 /* ******************************************************************************** */
 
-none visitTreeNode(struct treeNode*);
+void visitTreeNode(struct treeNode*);
 
 /* ******************************************************************************** */
 
-i32 tnodePairCompare(const none*, const none*);
+int tnodePairCompare(const void*, const void*);
 
 /* ******************************************************************************** */

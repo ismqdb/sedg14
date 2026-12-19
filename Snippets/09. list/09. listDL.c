@@ -19,14 +19,14 @@ struct listDL listDLInit(){
 
 /* ******************************************************************************** */
 
-none listDLDeinit(struct listDL *list){
+void listDLDeinit(struct listDL *list){
     free(list->head);
     free(list->tail);
 }
 
 /* ******************************************************************************** */
 
-struct nodeDLL* listDLInsertAfter(struct nodeDLL *node, i32 value){
+struct nodeDLL* listDLInsertAfter(struct nodeDLL *node, int value){
     struct nodeDLL *new = nodeDLLAlloc();
     new->key = value;
 
@@ -39,7 +39,7 @@ struct nodeDLL* listDLInsertAfter(struct nodeDLL *node, i32 value){
 
 /* ******************************************************************************** */
 
-none listDLRemoveNext(struct nodeDLL *node){
+void listDLRemoveNext(struct nodeDLL *node){
     node->next = node->next->next;
     node->next->prev = node;
 }

@@ -1,17 +1,13 @@
 /* ******************************************************************************** */
 
-#include "../00. includes/standardTypes.h"
-
-/* ******************************************************************************** */
-
 #include "23. insSort.h"
 
 /* ******************************************************************************** */
 
-none insertionSort(i32 array[], i32 size){
-    for(i32 i = 1; i < size; i++){
-        i32 k = i;
-        i32 temp = array[k];
+void insertionSort(int array[], int size){
+    for(int i = 1; i < size; i++){
+        int k = i;
+        int temp = array[k];
 
         while(temp < array[k-1]){
             array[k] = array[k-1];
@@ -23,14 +19,14 @@ none insertionSort(i32 array[], i32 size){
 
 /* ******************************************************************************** */
 
-none insertionSortLargeRecord(i32 array[], i32 indexes[], i32 size){
-    i32 v;
-    i32 j;
+void insertionSortLargeRecord(int array[], int indexes[], int size){
+    int v;
+    int j;
 
-    for(i32 i = 0; i < size; i++)
+    for(int i = 0; i < size; i++)
         indexes[i] = i;
 
-    for(i32 i = 0; i < size; i++){
+    for(int i = 0; i < size; i++){
         v = indexes[i];
         j = i;
 
@@ -44,14 +40,14 @@ none insertionSortLargeRecord(i32 array[], i32 indexes[], i32 size){
 
 /* ******************************************************************************** */
 
-none insertionSortPointers(i32 array[], i32 *indexes[], i32 size){
-    i32 *v;
-    i32 j;
+void insertionSortPointers(int array[], int *indexes[], int size){
+    int *v;
+    int j;
 
-    for(i32 i = 0; i < size; i++)
+    for(int i = 0; i < size; i++)
         indexes[i] = &array[i];
 
-    for(i32 i = 0; i < size; i++){
+    for(int i = 0; i < size; i++){
         v = indexes[i];
         j = i;
 
@@ -65,12 +61,12 @@ none insertionSortPointers(i32 array[], i32 *indexes[], i32 size){
 
 /* ******************************************************************************** */
 
-none insitu(i32 array[], i32 indexes[], i32 size){
-    i32 j;
-    i32 k;
-    i32 t;
+void insitu(int array[], int indexes[], int size){
+    int j;
+    int k;
+    int t;
 
-    for(i32 i = 0; i < size; i++)
+    for(int i = 0; i < size; i++)
         if(indexes[i] != i){
             t = array[i];
             k = i;

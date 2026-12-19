@@ -4,8 +4,8 @@
 
 /* ******************************************************************************** */
 
-static void swap(i32 *x, i32 *y){
-    i32 z;
+static void swap(int *x, int *y){
+    int z;
 
     z = *x;
     *x = *y;
@@ -14,8 +14,8 @@ static void swap(i32 *x, i32 *y){
 
 /* ******************************************************************************** */
 
-static i32 gcdMod(i32 u, i32 v){
-    i32 t;
+static int gcdMod(int u, int v){
+    int t;
 
     u = abs(u);
     v = abs(v);
@@ -31,7 +31,7 @@ static i32 gcdMod(i32 u, i32 v){
 /* ******************************************************************************** */
 
 struct fraction reduce(struct fraction x){
-    i32 gcd = gcdMod(x.numerator, x.denominator);
+    int gcd = gcdMod(x.numerator, x.denominator);
 
     x.numerator /= gcd;
     x.denominator /= gcd;

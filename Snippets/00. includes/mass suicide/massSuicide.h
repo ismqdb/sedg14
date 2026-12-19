@@ -10,16 +10,15 @@
 /* ******************************************************************************** */
 
 #include "../node/node.h"
-#include "../standardTypes.h"
 
 /* ******************************************************************************** */
 
-i32 massSuicideArray(i32, i32);
-none massSuicideLinkedList(i32, i32);
+int massSuicideArray(int, int);
+void massSuicideLinkedList(int, int);
 
 /* ******************************************************************************** */
 
-none massSuicideRecursiveDriver(i32, i32);
-i32 massSuicideRecursive(struct node*, i32);
+void massSuicideRecursiveDriver(int, int);
+int massSuicideRecursive(struct node*, int);
 
 /* ******************************************************************************** */

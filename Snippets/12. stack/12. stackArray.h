@@ -27,13 +27,13 @@ struct stackArray {
     enum stackType type;
 
     union {
-        i32* integer;
+        int* integer;
         struct treeNode** treeNode;
     } data;
 
-    i32 p;
-    i32 currentSize;
-    i32 chunkSize;
+    int p;
+    int currentSize;
+    int chunkSize;
 
     #ifdef __linux__
         pthread_mutex_t dataMutex;
@@ -44,28 +44,28 @@ struct stackArray {
 
 /* ******************************************************************************** */
 
-none stackArrayPushInt(struct stackArray*, i32);
-none stackArrayPushTreeNode(struct stackArray*, struct treeNode*);
+void stackArrayPushInt(struct stackArray*, int);
+void stackArrayPushTreeNode(struct stackArray*, struct treeNode*);
 
 /* ******************************************************************************** */
 
-i32 stackArrayPopInt(struct stackArray*);
+int stackArrayPopInt(struct stackArray*);
 struct treeNode* stackArrayPopTreeNode(struct stackArray*);
 
 /* ******************************************************************************** */
 
-struct stackArray stackArrayInit(enum stackType, i32);
+struct stackArray stackArrayInit(enum stackType, int);
 
 /* ******************************************************************************** */
 
-none stackArrayDeinit(struct stackArray*);
+void stackArrayDeinit(struct stackArray*);
 
 /* ******************************************************************************** */
 
-i32 stackArrayIsEmpty(struct stackArray*);
+int stackArrayIsEmpty(struct stackArray*);
 
 /* ******************************************************************************** */
 
-i32 stackArraySize(struct stackArray*);
+int stackArraySize(struct stackArray*);
 
 /* ******************************************************************************** */

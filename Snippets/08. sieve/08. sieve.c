@@ -4,12 +4,12 @@
 
 /* ******************************************************************************** */
 
-i32 sieve(i32 size){
+int sieve(int size){
     assert(size >= 2);
 
-    i32 i,j;
+    int i,j;
     
-    i32* a = (i32*)malloc(size*sizeof(i32));
+    int* a = (int*)malloc(size*sizeof(int));
 
     for(a[1]=0, i=2; i<size; i++)
         a[i]=1;
@@ -21,7 +21,7 @@ i32 sieve(i32 size){
 
     for(i = 1; i < size; i++)
         if(a[i]){
-            i32 result = a[i];
+            int result = a[i];
             free(a);
             return result;
         }
@@ -29,13 +29,13 @@ i32 sieve(i32 size){
 
 /* ******************************************************************************** */
 
-i32 sieveUnbounded(){
-    u64 i;
-    u64 j;
+int sieveUnbounded(){
+    unsigned long i;
+    unsigned long j;
 
     size_t size = 30000000;
 
-    i32 *vec = (i32*)malloc(((i32)pow(10, 9)) * sizeof(i32));
+    int *vec = (int*)malloc(((int)pow(10, 9)) * sizeof(int));
 
     for(vec[1] = 0, i = 2; i < size; i++)
         vec[i] = 1;
@@ -45,7 +45,7 @@ i32 sieveUnbounded(){
             if((i * j) < size)
                 vec[i * j] = 0;
 
-    i32 biggestIdx = 0;
+    int biggestIdx = 0;
 
     for(i = 1; i < size; i++)
         if(vec[i])
@@ -56,24 +56,24 @@ i32 sieveUnbounded(){
 
 /* ******************************************************************************** */
 
-i32 sieveOptimized(){
-    u64 i;
-    u64 j;
+int sieveOptimized(){
+    unsigned long i;
+    unsigned long j;
 
     size_t n = 340000000;
 
-    i32 *lp = (i32*)malloc((n+1)*sizeof(i32));
-    i32 *pr = (i32*)malloc((n+1)*sizeof(i32));
+    int *lp = (int*)malloc((n+1)*sizeof(int));
+    int *pr = (int*)malloc((n+1)*sizeof(int));
 
-    i32 prCurrent = 0;
+    int prCurrent = 0;
 
-    for (i32 i=2; i <= n; ++i) {
+    for (int i=2; i <= n; ++i) {
         if (lp[i] == 0) {
             lp[i] = i;
             pr[prCurrent++] = i;
         }
 
-        for (i32 j = 0; i * pr[j] <= n; ++j) {
+        for (int j = 0; i * pr[j] <= n; ++j) {
             lp[i * pr[j]] = pr[j];
             if (pr[j] == lp[i]) {
                 break;
@@ -81,7 +81,7 @@ i32 sieveOptimized(){
         }
     }
 
-    i32 biggestIdx = 0;
+    int biggestIdx = 0;
 
     for(i = 1; i < n; i++)
         if(lp[i])

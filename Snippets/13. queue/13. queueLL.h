@@ -23,7 +23,7 @@ struct queueLL queueLLInit();
 
 /* ******************************************************************************** */
 
-none queueLLPutInt(struct queueLL*, i32);
+void queueLLPutInt(struct queueLL*, int);
 
 /* ******************************************************************************** */
 
@@ -31,6 +31,6 @@ struct node* queueLLGetNode(struct queueLL*);
 
 /* ******************************************************************************** */
 
-i32 queueLLIsEmpty(struct queueLL*);
+int queueLLIsEmpty(struct queueLL*);
 
 /* ******************************************************************************** */

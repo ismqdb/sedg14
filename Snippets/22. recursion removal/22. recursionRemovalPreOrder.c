@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-none preOrderRR0(struct treeNode *t){
+void preOrderRR0(struct treeNode *t){
     if(t != NULL){
         visitTreeNode(t);
         preOrderRR0(t->left);
@@ -14,7 +14,7 @@ none preOrderRR0(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none preOrderRR1(struct treeNode *t){
+void preOrderRR1(struct treeNode *t){
     l:
         if(t == NULL)
             goto x;
@@ -29,7 +29,7 @@ none preOrderRR1(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none preOrderRR2(struct treeNode *t){
+void preOrderRR2(struct treeNode *t){
     struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
 
     l:
@@ -52,7 +52,7 @@ none preOrderRR2(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none preOrderRR3(struct treeNode *t){
+void preOrderRR3(struct treeNode *t){
     struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
 
     l:
@@ -74,7 +74,7 @@ none preOrderRR3(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none preOrderRR4(struct treeNode *t){
+void preOrderRR4(struct treeNode *t){
     struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
 
     stackArrayPushTreeNode(&stack, t);

@@ -10,10 +10,10 @@ enum {
 
 /* ******************************************************************************** */
 
-none sort3(i32 a[], i32 n){
+void sort3(int a[], int n){
     assert(n == 3);
 
-    i32 t;
+    int t;
 
     if(a[1] > a[2]){
         t = a[1];
@@ -36,10 +36,10 @@ none sort3(i32 a[], i32 n){
 
 /* ******************************************************************************** */
 
-none sort3Driver(){
-    i32 n;
-    i32 i;
-    i32 a[maxn];
+void sort3Driver(){
+    int n;
+    int i;
+    int a[maxn];
 
     n = 0;
     assert(n <= maxn);

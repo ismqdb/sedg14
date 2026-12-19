@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-struct parray parrayInit(i32 size){
+struct parray parrayInit(int size){
     struct parray array;
 
-    array.key = (u8*)malloc(size*sizeof(u8));
-    array.next = (u8*)malloc(size*sizeof(u8));
+    array.key = (char*)malloc(size*sizeof(char));
+    array.next = (char*)malloc(size*sizeof(char));
 
     array.head = 0;
     array.tail = 1;
@@ -22,20 +22,20 @@ struct parray parrayInit(i32 size){
 
 /* ******************************************************************************** */
 
-none parrayDeinit(struct parray *array){
+void parrayDeinit(struct parray *array){
     free(array->key);
     free(array->next);
 }
 
 /* ******************************************************************************** */
 
-none parrayDeleteNext(struct parray *array, u8 t){
+void parrayDeleteNext(struct parray *array, char t){
     array->next[t] = array->next[array->next[t]];
 }
 
 /* ******************************************************************************** */
 
-u8 parrayInsertAfter(struct parray *array, u8 newValue, u8 existing){
+char parrayInsertAfter(struct parray *array, char newValue, char existing){
     array->key[array->current] = newValue;
 
     array->next[array->current] = array->next[existing];
@@ -46,8 +46,8 @@ u8 parrayInsertAfter(struct parray *array, u8 newValue, u8 existing){
 
 /* ******************************************************************************** */
 
-none parrayPrintAll(struct parray *array){
-    u8 x = array->next[array->head];
+void parrayPrintAll(struct parray *array){
+    char x = array->next[array->head];
 
     while(x != array->next[x]){
         printf("%c ", array->key[x]);

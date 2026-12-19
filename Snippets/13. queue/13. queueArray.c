@@ -4,17 +4,17 @@
 
 /* ******************************************************************************** */
 
-none queueArrayPutInt(struct queueArray *queue, i32 v){
+void queueArrayPutInt(struct queueArray *queue, int v){
     if(queue->tail == queue->current_size){
         queue->current_size += queue->chunk_size;
-        queue->data.integer = (i32*)realloc(queue->data.integer, queue->current_size*sizeof(i32));
+        queue->data.integer = (int*)realloc(queue->data.integer, queue->current_size*sizeof(int));
     }
     queue->data.integer[queue->tail++] = v;
 }
 
 /* ******************************************************************************** */
 
-none queueArrayPutTreeNode(struct queueArray *queue, struct treeNode *v){
+void queueArrayPutTreeNode(struct queueArray *queue, struct treeNode *v){
     if(queue->tail == queue->current_size){
         queue->current_size += queue->chunk_size;
         queue->data.treeNode = 
@@ -28,8 +28,8 @@ none queueArrayPutTreeNode(struct queueArray *queue, struct treeNode *v){
 
 /* ******************************************************************************** */
 
-i32 queueArrayGetInt(struct queueArray *queue){
-    i32 t = queue->data.integer[queue->head++];
+int queueArrayGetInt(struct queueArray *queue){
+    int t = queue->data.integer[queue->head++];
     if(queue->head == queue->tail){
         queue->head = 0;
         queue->tail = 0;
@@ -50,7 +50,7 @@ struct treeNode* queueArrayGetTreeNode(struct queueArray *queue){
 
 /* ******************************************************************************** */
 
-struct queueArray queueArrayInit(enum treeNodeType type, i32 size){
+struct queueArray queueArrayInit(enum treeNodeType type, int size){
     struct queueArray queue;
     queue.chunk_size = 25;
     queue.current_size = 0;
@@ -60,7 +60,7 @@ struct queueArray queueArrayInit(enum treeNodeType type, i32 size){
 
     switch(type){
         case STACK_TYPE_TREE:
-            queue.data.integer = (i32*)malloc(queue.current_size*sizeof(i32));
+            queue.data.integer = (int*)malloc(queue.current_size*sizeof(int));
         break;
 
         case TREE_NODE_TYPE_TREE:
@@ -77,13 +77,13 @@ struct queueArray queueArrayInit(enum treeNodeType type, i32 size){
 
 /* ******************************************************************************** */
 
-i32 queueArrayIsEmpty(struct queueArray *queue){
+int queueArrayIsEmpty(struct queueArray *queue){
     return queue->head == queue->tail;
 }
 
 /* ******************************************************************************** */
 
-none queueArrayDeinit(struct queueArray *queue){
+void queueArrayDeinit(struct queueArray *queue){
     queue->head = 0;
     queue->tail = 0;
 

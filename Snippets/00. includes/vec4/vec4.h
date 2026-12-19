@@ -4,16 +4,12 @@
 
 /* ******************************************************************************** */
 
-#include "../standardTypes.h"
-
-/* ******************************************************************************** */
-
 #include <assert.h>
 #include <math.h>
 
 /* ******************************************************************************** */
 
-struct vec4 createVec4(f32, f32, f32, f32);
+struct vec4 createVec4(float, float, float, float);
 
 /* ******************************************************************************** */
 
@@ -22,23 +18,23 @@ struct vec4 subVec(struct vec4, struct vec4);
 
 /* ******************************************************************************** */
 
-f32 magnitude(struct vec4);
+float magnitude(struct vec4);
 struct vec4 normalize(struct vec4);
-struct vec4 scalarMul(struct vec4, i32);
+struct vec4 scalarMul(struct vec4, int);
 
 /* ******************************************************************************** */
 
 struct vec4 componentProduct(struct vec4, struct vec4);
-f32 dotProduct(struct vec4, struct vec4);
+float dotProduct(struct vec4, struct vec4);
 struct vec4 crossProduct(struct vec4, struct vec4);
 
 /* ******************************************************************************** */
 
 struct vec4 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+    float x;
+    float y;
+    float z;
+    float w;
 };
 
 /* ******************************************************************************** */

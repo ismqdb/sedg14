@@ -6,7 +6,7 @@
 
 struct treeNode* buildParseTree(){
     struct treeNode *x;
-    u8 c;
+    char c;
 
     struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
 

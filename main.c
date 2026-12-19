@@ -12,17 +12,17 @@
 
 /* ******************************************************************************** */
 
-i32 main(){
+int main(){
     enum {noOfElems = 10};
 
-    i32 array[noOfElems] = {
+    int array[noOfElems] = {
         1, 5, 3, 7, 9, 
         10, 11, 0, 9, 2
     };
 
     quicksort(array, 0, noOfElems-1);
 
-    for(i32 i = 0; i < noOfElems; i++)
+    for(int i = 0; i < noOfElems; i++)
         printf("%d\n", array[i]);
 }
 

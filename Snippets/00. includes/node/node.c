@@ -10,7 +10,7 @@ struct node* nodeAlloc(){
 
 /* ******************************************************************************** */
 
-struct node* nodeAllocInt(i32 value){
+struct node* nodeAllocInt(int value){
     struct node *n = (struct node*)malloc(sizeof(struct node*));
     n->key = value;
     return n;
@@ -18,7 +18,7 @@ struct node* nodeAllocInt(i32 value){
 
 /* ******************************************************************************** */
 
-none nodeDealloc(struct node *node){
+void nodeDealloc(struct node *node){
     if(node != NULL)
         free(node);
 }

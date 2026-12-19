@@ -25,18 +25,18 @@ struct stackLL stackLLInit();
 
 /* ******************************************************************************** */
 
-none stackLLDeinit();
+void stackLLDeinit();
 
 /* ******************************************************************************** */
 
-none stackLLPushInt(struct stackLL*, i32);
+void stackLLPushInt(struct stackLL*, int);
 
 /* ******************************************************************************** */
 
-i32 stackLLPopInt(struct stackLL*);
+int stackLLPopInt(struct stackLL*);
 
 /* ******************************************************************************** */
 
-i32 stackLLIsEmpty(struct stackLL*);
+int stackLLIsEmpty(struct stackLL*);
 
 /* ******************************************************************************** */

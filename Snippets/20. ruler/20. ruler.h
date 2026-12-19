@@ -4,11 +4,7 @@
 
 /* ******************************************************************************** */
 
-#include "../00. includes/standardTypes.h"
-
-/* ******************************************************************************** */
-
-none mark(i32, i32);
+void mark(int, int);
 
 /* ******************************************************************************** */
 
@@ -16,16 +12,16 @@ none mark(i32, i32);
 * Height of a individual mark of a ruler.
 * Implemented as a number of trailing zeroes of a number.
 */
-i32 rulerMarkHeight(i32);
+int rulerMarkHeight(int);
 
 /* ******************************************************************************** */
 
-none ruleLevelOrder(i32, i32, i32);
-none rulePreOrder(i32, i32, i32);
-none ruleInOrder(i32, i32, i32);
+void ruleLevelOrder(int, int, int);
+void rulePreOrder(int, int, int);
+void ruleInOrder(int, int, int);
 
 /* ******************************************************************************** */
 
-none ruleIterative(i32, i32, i32);
+void ruleIterative(int, int, int);
 
 /* ******************************************************************************** */

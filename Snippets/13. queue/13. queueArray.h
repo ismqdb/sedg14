@@ -16,26 +16,26 @@
 struct queueArray {
     enum treeNodeType type;
     union {
-        i32* integer;
+        int* integer;
         struct treeNode **treeNode;
     } data;
-    i32 head;
-    i32 tail;
-    i32 chunk_size;
-    i32 current_size;
+    int head;
+    int tail;
+    int chunk_size;
+    int current_size;
 };
 
 /* ******************************************************************************** */
 
-none queueArrayPutInt(struct queueArray*, i32);
+void queueArrayPutInt(struct queueArray*, int);
 
 /* ******************************************************************************** */
 
-none queueArrayPutTreeNode(struct queueArray*, struct treeNode*);
+void queueArrayPutTreeNode(struct queueArray*, struct treeNode*);
 
 /* ******************************************************************************** */
 
-i32 queueArrayGetInt(struct queueArray*);
+int queueArrayGetInt(struct queueArray*);
 
 /* ******************************************************************************** */
 
@@ -43,14 +43,14 @@ struct treeNode* queueArrayGetTreeNode(struct queueArray*);
 
 /* ******************************************************************************** */
 
-struct queueArray queueArrayInit(enum treeNodeType, i32);
+struct queueArray queueArrayInit(enum treeNodeType, int);
 
 /* ******************************************************************************** */
 
-none queueArrayDeinit(struct queueArray*);
+void queueArrayDeinit(struct queueArray*);
 
 /* ******************************************************************************** */
 
-i32 queueArrayIsEmpty(struct queueArray*);
+int queueArrayIsEmpty(struct queueArray*);
 
 /* ******************************************************************************** */

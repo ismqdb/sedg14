@@ -15,7 +15,7 @@
 
 /* ******************************************************************************** */
 
-none inOrderRR0(struct treeNode*);
-none inOrderRR1(struct treeNode*);
+void inOrderRR0(struct treeNode*);
+void inOrderRR1(struct treeNode*);
 
 /* ******************************************************************************** */

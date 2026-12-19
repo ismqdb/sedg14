@@ -24,11 +24,11 @@ struct list listInit();
 
 /* ******************************************************************************** */
 
-none listDeleteNext(struct node*);
+void listDeleteNext(struct node*);
 
 /* ******************************************************************************** */
 
-struct node* listInsertAfter(i32, struct node*);
+struct node* listInsertAfter(int, struct node*);
 
 /* ******************************************************************************** */
 
@@ -36,6 +36,6 @@ struct node* listMoveNextToFront(struct list*, struct node*);
 
 /* ******************************************************************************** */
 
-none listExchange(struct node*, struct node*);
+void listExchange(struct node*, struct node*);
 
 /* ******************************************************************************** */

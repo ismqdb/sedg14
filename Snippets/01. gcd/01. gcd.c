@@ -4,8 +4,8 @@
 
 /* ******************************************************************************** */
 
-none swap(u64 *x, u64 *y){
-    u64 z;
+void swap(unsigned long *x, unsigned long *y){
+    unsigned long z;
 
     z = *x;
     *x = *y;
@@ -14,8 +14,8 @@ none swap(u64 *x, u64 *y){
 
 /* ******************************************************************************** */
 
-u64 gcd(u64 u, u64 v){
-    u64 t;
+unsigned long gcd(unsigned long u, unsigned long v){
+    unsigned long t;
 
     u = abs(u);
     v = abs(v);
@@ -30,8 +30,8 @@ u64 gcd(u64 u, u64 v){
 
 /* ******************************************************************************** */
 
-u64 gcdRecursive(u64 *u, u64 *v){
-    u64 t;
+unsigned long gcdRecursive(unsigned long *u, unsigned long *v){
+    unsigned long t;
 
     *u = abs(*u);
     *v = abs(*v);
@@ -47,8 +47,8 @@ u64 gcdRecursive(u64 *u, u64 *v){
 
 /* ******************************************************************************** */
 
-u64 gcdMod(u64 u, u64 v){
-    u64 t;
+unsigned long gcdMod(unsigned long u, unsigned long v){
+    unsigned long t;
 
     //u = abs(u);
     //v = abs(v);
@@ -65,7 +65,7 @@ u64 gcdMod(u64 u, u64 v){
 
 /* ******************************************************************************** */
 
-u64 gcd3(u64 x, u64 y, u64 z){
+unsigned long gcd3(unsigned long x, unsigned long y, unsigned long z){
     return gcdMod(gcdMod(x,y), z);
 }
 

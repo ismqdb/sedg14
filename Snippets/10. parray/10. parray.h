@@ -9,36 +9,32 @@
 
 /* ******************************************************************************** */
 
-#include "../00. includes/standardTypes.h"
-
-/* ******************************************************************************** */
-
 struct parray {
-    u8 *key;
-    u8 *next;
-    i32 current;
-    i32 head;
-    i32 tail; 
+    char *key;
+    char *next;
+    int current;
+    int head;
+    int tail; 
 };
 
 /* ******************************************************************************** */
 
-struct parray parrayInit(i32);
+struct parray parrayInit(int);
 
 /* ******************************************************************************** */
 
-none parrayDeinit(struct parray*);
+void parrayDeinit(struct parray*);
 
 /* ******************************************************************************** */
 
-none parrayDeleteNext(struct parray*, u8);
+void parrayDeleteNext(struct parray*, char);
 
 /* ******************************************************************************** */
 
-u8 parrayInsertAfter(struct parray*, u8, u8);
+char parrayInsertAfter(struct parray*, char, char);
 
 /* ******************************************************************************** */
 
-none parrayPrintAll(struct parray*);
+void parrayPrintAll(struct parray*);
 
 /* ******************************************************************************** */

@@ -13,7 +13,7 @@ struct queueLL queueLLInit(){
 
 /* ******************************************************************************** */
 
-none queueLLPutInt(struct queueLL *queue, i32 value){
+void queueLLPutInt(struct queueLL *queue, int value){
     struct node *item = nodeAlloc();
     struct node **p = &queue->head;
 
@@ -39,7 +39,7 @@ struct node* queueLLGetNode(struct queueLL *queue){
 
 /* ******************************************************************************** */
 
-i32 queueLLIsEmpty(struct queueLL *queue){
+int queueLLIsEmpty(struct queueLL *queue){
     return queue->head == NULL;
 }
 

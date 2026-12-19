@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-none shellSort(i32 array[], i32 size){
-    i32 i;
-    i32 j;
-    i32 h;
-    i32 temp;
+void shellSort(int array[], int size){
+    int i;
+    int j;
+    int h;
+    int temp;
 
     for(h = 1; h <= size/9; h = 3*h+1)
         ;

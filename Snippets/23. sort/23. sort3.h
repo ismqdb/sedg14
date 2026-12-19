@@ -7,11 +7,9 @@
 #include <stdio.h>
 #include <assert.h>
 
-#include "../00. includes/standardTypes.h"
-
 /* ******************************************************************************** */
 
-none sort3(i32[], i32);
-none sort3Driver();
+void sort3(int[], int);
+void sort3Driver();
 
 /* ******************************************************************************** */

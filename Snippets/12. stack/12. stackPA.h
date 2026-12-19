@@ -15,21 +15,21 @@
 
 struct stackPA {
     struct node **keyArray;
-    i32 *next;
-    i32 current, head, tail;
+    int *next;
+    int current, head, tail;
 };
 
 /* ******************************************************************************** */
 
-struct stackPA stackPAInit(i32);
+struct stackPA stackPAInit(int);
 
 /* ******************************************************************************** */
 
-none stackPADeinit(struct stackPA*);
+void stackPADeinit(struct stackPA*);
 
 /* ******************************************************************************** */
 
-none stackPAPushInt(struct stackPA*, i32);
+void stackPAPushInt(struct stackPA*, int);
 
 /* ******************************************************************************** */
 
@@ -37,6 +37,6 @@ struct node* stackPAPopNode(struct stackPA*);
 
 /* ******************************************************************************** */
 
-i32 stackPAIsEmpty(struct stackPA*);
+int stackPAIsEmpty(struct stackPA*);
 
 /* ******************************************************************************** */

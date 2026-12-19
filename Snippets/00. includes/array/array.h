@@ -11,7 +11,6 @@
 
 /* ******************************************************************************** */
 
-#include "../standardTypes.h"
 #include "../vec4/vec4.h"
 #include "../macros.h"
 #include "./arrayType.h"
@@ -22,12 +21,12 @@ struct array {
     enum arrayType type;
 
     union {
-        i32 *i;
-        f32 *f;
+        int *i;
+        float *f;
     } elems;
 
-    i32 size;
-    i32 capacity;
+    int size;
+    int capacity;
 };
 
 /* ******************************************************************************** */
@@ -36,11 +35,11 @@ struct array createArray(enum arrayType);
 
 /* ******************************************************************************** */
 
-struct array arrayFromRaw_i32(enum arrayType, i32*, i32);
+struct array arrayFromRaw_int(enum arrayType, int*, int);
 
 /* ******************************************************************************** */
 
-struct array arrayFromRaw_f32(enum arrayType, f32*, i32);
+struct array arrayFromRaw_float(enum arrayType, float*, int);
 
 /* ******************************************************************************** */
 
@@ -56,42 +55,42 @@ struct array arrayAppend(struct array*, struct array*);
 
 /* ******************************************************************************** */
 
-none arrayDestroy(struct array*);
+void arrayDestroy(struct array*);
 
 /* ******************************************************************************** */
 
-none arrayReserve(struct array*);
+void arrayReserve(struct array*);
 
 /* ******************************************************************************** */
 
-none* arrayGetBytes(struct array*);
+void* arrayGetBytes(struct array*);
 
 /* ******************************************************************************** */
 
-i32 arrayByteSize(struct array*);
+int arrayByteSize(struct array*);
 
 /* ******************************************************************************** */
 
-none arrayInsert_i32(struct array*, i32);
+void arrayInsert_int(struct array*, int);
 
 /* ******************************************************************************** */
 
-none arrayInsert_f32(struct array*, f32);
+void arrayInsert_float(struct array*, float);
 
 /* ******************************************************************************** */
 
-none arrayFill_i32(struct array*, i32*, i32);
+void arrayFill_int(struct array*, int*, int);
 
 /* ******************************************************************************** */
 
-none arrayFill_f32(struct array*, f32*, i32);
+void arrayFill_float(struct array*, float*, int);
 
 /* ******************************************************************************** */
 
-none arrayPrint(struct array*);
+void arrayPrint(struct array*);
 
 /* ******************************************************************************** */
 
-none arrayInsert_vec4(struct array*, struct vec4);
+void arrayInsert_vec4(struct array*, struct vec4);
 
 /* ******************************************************************************** */

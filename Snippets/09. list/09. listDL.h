@@ -19,14 +19,14 @@ struct listDL listDLInit();
 
 /* ******************************************************************************** */
 
-none listDLDeinit(struct listDL*);
+void listDLDeinit(struct listDL*);
 
 /* ******************************************************************************** */
 
-struct nodeDLL* listDLInsertAfter(struct nodeDLL*, i32);
+struct nodeDLL* listDLInsertAfter(struct nodeDLL*, int);
 
 /* ******************************************************************************** */
 
-none listDLRemoveNext(struct nodeDLL*);
+void listDLRemoveNext(struct nodeDLL*);
 
 /* ******************************************************************************** */

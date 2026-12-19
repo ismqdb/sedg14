@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-i32 partition(i32 array[], i32 left, i32 right){
-    i32 i;
-    i32 pivot;
-    i32 j;
-    i32 temp;
+int partition(int array[], int left, int right){
+    int i;
+    int pivot;
+    int j;
+    int temp;
 
     if (right > left) {
         pivot = array[right];
@@ -39,8 +39,8 @@ i32 partition(i32 array[], i32 left, i32 right){
 
 /* ******************************************************************************** */
 
-none quicksort(i32 array[], i32 left, i32 right){
-    i32 i;
+void quicksort(int array[], int left, int right){
+    int i;
 
     if(right > left){
         i = partition(array, left, right);

@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-struct vec4 createVec4(f32 _x, f32 _y, f32 _z, f32 _w){
+struct vec4 createVec4(float _x, float _y, float _z, float _w){
     struct vec4 vec;
 
     vec.x = _x;
@@ -45,8 +45,8 @@ struct vec4 subVec(struct vec4 a, struct vec4 b){
 
 /* ******************************************************************************** */
 
-f32 magnitude(struct vec4 vec){
-    f32 sum = 0;
+float magnitude(struct vec4 vec){
+    float sum = 0;
 
     sum += vec.x*vec.x;
     sum += vec.y*vec.y;
@@ -59,7 +59,7 @@ f32 magnitude(struct vec4 vec){
 
 struct vec4 normalize(struct vec4 vec){
     struct vec4 result;
-    f32 _mag = magnitude(vec);
+    float _mag = magnitude(vec);
 
     result.x = vec.x/_mag;
     result.y = vec.y/_mag;
@@ -72,7 +72,7 @@ struct vec4 normalize(struct vec4 vec){
 
 /* ******************************************************************************** */
 
-struct vec4 scalarMul(struct vec4 vec, i32 mul){
+struct vec4 scalarMul(struct vec4 vec, int mul){
     assert(mul != 0);
 
     struct vec4 result;
@@ -103,7 +103,7 @@ struct vec4 componentProduct(struct vec4 a, struct vec4 b){
 
 /* ******************************************************************************** */
 
-f32 dotProduct(struct vec4 a, struct vec4 b){
+float dotProduct(struct vec4 a, struct vec4 b){
     struct vec4 result;
 
     result.x = a.x * b.x;

@@ -4,26 +4,26 @@
 
 /* ******************************************************************************** */
 
-i32 massSuicideArray(i32 n, i32 m){
+int massSuicideArray(int n, int m){
     if(n <= 0 || m <= 0)
         return -1;
 
     if(n<m)
         return -1;
 
-    i32 *array = (i32*)malloc(n*sizeof(i32));
+    int *array = (int*)malloc(n*sizeof(int));
 
-    i32 noOfDead = 0;
-    i32 currentCount;
+    int noOfDead = 0;
+    int currentCount;
 
-    for(i32 i = 0; i < n; i++)
+    for(int i = 0; i < n; i++)
         array[i] = 1;
 
-    i32 i = 0;
+    int i = 0;
 
     while(noOfDead < (n-1)){
         currentCount = 0;
-        i32 idx;
+        int idx;
 
         while(1){
             if(currentCount == m){
@@ -41,7 +41,7 @@ i32 massSuicideArray(i32 n, i32 m){
         noOfDead++;
     }
 
-    for(i32 i = 0; i < n; i++)
+    for(int i = 0; i < n; i++)
         if(array[i] == 1){
             free(array);
             putchar(10);
@@ -51,14 +51,14 @@ i32 massSuicideArray(i32 n, i32 m){
 
 /* ******************************************************************************** */
 
-none massSuicideLinkedList(i32 n, i32 m){
+void massSuicideLinkedList(int n, int m){
     if(n <= 0 || m <= 0)
         return;
 
     if(n<m)
         return;
 
-    i32 i;
+    int i;
     struct node *head;
 
     struct node *t = nodeAlloc();
@@ -87,8 +87,8 @@ none massSuicideLinkedList(i32 n, i32 m){
 
 /* ******************************************************************************** */
 
-none massSuicideRecursiveDriver(i32 n, i32 m){
-    i32 i;
+void massSuicideRecursiveDriver(int n, int m){
+    int i;
     struct node *head;
 
     struct node *t = nodeAlloc();
@@ -108,11 +108,11 @@ none massSuicideRecursiveDriver(i32 n, i32 m){
 
 /* ******************************************************************************** */
 
-i32 massSuicideRecursive(struct node *t, i32 m){
+int massSuicideRecursive(struct node *t, int m){
     if(t != t->next){
         struct node *head;
 
-        for(i32 i = 0; i < (m-1); i++)
+        for(int i = 0; i < (m-1); i++)
             t = t->next;
             
         printf("%d ", t->next->key);

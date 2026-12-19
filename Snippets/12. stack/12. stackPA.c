@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-struct stackPA stackPAInit(i32 size){
+struct stackPA stackPAInit(int size){
     struct stackPA stack;
 
     stack.keyArray = malloc(size*sizeof(struct node*));
-    stack.next = (i32*)malloc(size*sizeof(i32));
+    stack.next = (int*)malloc(size*sizeof(int));
 
     stack.head = 0;
     stack.tail = 1;
@@ -22,7 +22,7 @@ struct stackPA stackPAInit(i32 size){
 
 /* ******************************************************************************** */
 
-none stackPAPushInt(struct stackPA *stack, i32 v){
+void stackPAPushInt(struct stackPA *stack, int v){
     struct node *new = nodeAllocInt(v);
     stack->keyArray[stack->current] = new;
 
@@ -34,7 +34,7 @@ none stackPAPushInt(struct stackPA *stack, i32 v){
 
 /* ******************************************************************************** */
 
-i32 stackPAIsEmpty(struct stackPA *stack){
+int stackPAIsEmpty(struct stackPA *stack){
     return stack->current == 2;
 }
 
@@ -55,7 +55,7 @@ struct node* stackPAPopNode(struct stackPA *stack){
 
 /* ******************************************************************************** */
 
-none stackPADeinit(struct stackPA *stack){
+void stackPADeinit(struct stackPA *stack){
     stack->next[stack->head] = 0;
     stack->next[stack->tail] = 0;
 

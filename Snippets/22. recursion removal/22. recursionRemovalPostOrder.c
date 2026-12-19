@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-none postOrderRR0(struct treeNode *t){
+void postOrderRR0(struct treeNode *t){
     if(t != NULL){
         postOrderRR0(t->left);
         postOrderRR0(t->right);
@@ -14,7 +14,7 @@ none postOrderRR0(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-none postOrderRR1(struct treeNode *t){
+void postOrderRR1(struct treeNode *t){
     struct stackArray stack = stackArrayInit(STACK_TYPE_TREE, 50);
     struct treeNode *temp;
 
