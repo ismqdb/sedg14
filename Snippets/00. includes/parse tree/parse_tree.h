@@ -5,17 +5,17 @@
 /* ******************************************************************************** */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
 
 /* ******************************************************************************** */
 
-#include "../00. includes/tree node/treeNode.h"
-#include "../00. includes/parse tree/parseTree.h"
-#include "../12. stack/12. stackArray.h"
-#include "../13. queue/13. queueArray.h"
+#include "../../12. stack/12. stack_array.h"
+#include "../../13. queue/13. queue_array.h"
 
 /* ******************************************************************************** */
 
-void inOrderRR0(struct treeNode*);
-void inOrderRR1(struct treeNode*);
+struct treeNode* buildParseTree();
 
 /* ******************************************************************************** */

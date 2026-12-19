@@ -1,25 +1,24 @@
 
 /* ******************************************************************************** */
 
-#include "./22. recursionRemovalPostOrder.h"
+#include "./22. in_order_rr.h"
 
 /* ******************************************************************************** */
 
-void postOrderRR0(struct treeNode* t)
+void inOrderRR0(struct treeNode* t)
 {
     if (t != NULL) {
-        postOrderRR0(t->left);
-        postOrderRR0(t->right);
+        inOrderRR0(t->left);
         visitTreeNode(t);
+        inOrderRR0(t->right);
     }
 }
 
 /* ******************************************************************************** */
 
-void postOrderRR1(struct treeNode* t)
+void inOrderRR1(struct treeNode* t)
 {
     struct stackArray stack;
-    struct treeNode* temp;
 
     if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
         return;
@@ -36,21 +35,17 @@ void postOrderRR1(struct treeNode* t)
         if (!stackArrayPop(&stack, &t))
             goto x;
 
+        visitTreeNode(t);
+
         if (t->right == NULL) {
-            if (stackArrayIsEmpty(&stack)) {
-                visitTreeNode(t);
+            if (stackArrayIsEmpty(&stack))
                 goto x;
-            }
         }
         else {
-            stackArrayPush(&stack, &t);
-            temp = t->right;
-            t->right = NULL;
-            t = temp;
+            t = t->right;
             goto l;
         }
 
-        visitTreeNode(t);
         goto r;
 
     x:

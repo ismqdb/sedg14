@@ -4,29 +4,32 @@
 
 /* ******************************************************************************** */
 
-#include "../00. includes/node DLL/nodeDLL.h"
+#include <stdio.h>
 
 /* ******************************************************************************** */
 
-struct listDL {
-    struct nodeDLL *head;
-    struct nodeDLL *tail;
-};
+#include "../00. includes/tree node/tree_node.h"
+#include "../00. includes/parse tree/parse_tree.h"
 
 /* ******************************************************************************** */
 
-struct listDL listDLInit();
+#include "../12. stack/12. stack_array.h"
+#include "../13. queue/13. queue_array.h"
 
 /* ******************************************************************************** */
 
-void listDLDeinit(struct listDL*);
+void levelOrder(struct treeNode*);
+void preOrder(struct treeNode*);
+void inOrder(struct treeNode*);
+void postOrder(struct treeNode*);
 
 /* ******************************************************************************** */
 
-struct nodeDLL* listDLInsertAfter(struct nodeDLL*, int);
+void preOrderIterative(struct treeNode*);
 
 /* ******************************************************************************** */
 
-void listDLRemoveNext(struct nodeDLL*);
+void preOrderRecursive(struct treeNode*);
+void inOrderRecursive(struct treeNode*);
 
 /* ******************************************************************************** */
