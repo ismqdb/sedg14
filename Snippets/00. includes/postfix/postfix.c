@@ -17,15 +17,15 @@ struct vector getPostfix(){
             break;
 
         if(c == ')'){
-            elem = (char)stackLLPopInt(&stack);
+            elem = (char)stackLLPop(&stack);
             vector_push(vector, &elem);           
         }
 
         if(c == '+')
-            stackLLPushInt(&stack, (int)c);
+            stackLLPush(&stack, (int)c);
 
         if(c == '*')
-            stackLLPushInt(&stack, (int)c);
+            stackLLPush(&stack, (int)c);
 
         while(c >= '0' && c <= '9'){
             vector_push(vector, &c);
@@ -40,7 +40,7 @@ struct vector getPostfix(){
     }
 
     while(!stackLLIsEmpty(&stack)){
-        elem = (char)stackLLPopInt(&stack);
+        elem = (char)stackLLPop(&stack);
         vector_push(vector, &elem);
     }
 
@@ -65,17 +65,17 @@ int evaluate(struct vector *vector){
         x = 0;
 
         if(*c == '+')
-            x = stackLLPopInt(&stack) + stackLLPopInt(&stack); 
+            x = stackLLPop(&stack) + stackLLPop(&stack); 
 
         if(*c == '*')
-            x = stackLLPopInt(&stack) * stackLLPopInt(&stack);
+            x = stackLLPop(&stack) * stackLLPop(&stack);
 
         while(*c >= '0' && *c <= '9'){
             x = 10*x + (*c - '0');
             i++;
             c = (char*)vector_get(vector, i);
         }
-        stackLLPushInt(&stack, x);
+        stackLLPush(&stack, x);
     }
 
     return x;

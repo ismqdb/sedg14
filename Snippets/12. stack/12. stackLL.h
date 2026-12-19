@@ -28,11 +28,11 @@ void stackLLDeinit();
 
 /* ******************************************************************************** */
 
-void stackLLPushInt(struct stackLL*, int);
+void stackLLPush(struct stackLL*, int);
 
 /* ******************************************************************************** */
 
-int stackLLPopInt(struct stackLL*);
+int stackLLPop(struct stackLL*);
 
 /* ******************************************************************************** */
 

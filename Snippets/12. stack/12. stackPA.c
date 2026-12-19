@@ -22,7 +22,7 @@ struct stackPA stackPAInit(int size){
 
 /* ******************************************************************************** */
 
-void stackPAPushInt(struct stackPA *stack, int v){
+void stackPAPush(struct stackPA *stack, int v){
     struct node *new = nodeAllocInt(v);
     stack->keyArray[stack->current] = new;
 
@@ -40,7 +40,7 @@ int stackPAIsEmpty(struct stackPA *stack){
 
 /* ******************************************************************************** */
 
-struct node* stackPAPopNode(struct stackPA *stack){
+struct node* stackPAPop(struct stackPA *stack){
     if(stackPAIsEmpty(stack))
         return NULL;
 

@@ -29,11 +29,11 @@ void stackPADeinit(struct stackPA*);
 
 /* ******************************************************************************** */
 
-void stackPAPushInt(struct stackPA*, int);
+void stackPAPush(struct stackPA*, int);
 
 /* ******************************************************************************** */
 
-struct node* stackPAPopNode(struct stackPA*);
+struct node* stackPAPop(struct stackPA*);
 
 /* ******************************************************************************** */
 

@@ -19,7 +19,7 @@ struct stackLL stackLLInit(){
 
 /* ******************************************************************************** */
 
-void stackLLPushInt(struct stackLL *stack, int v){
+void stackLLPush(struct stackLL *stack, int v){
     struct node *t = nodeAlloc();
     t->key = v;
     t->next = stack->head->next;
@@ -28,7 +28,7 @@ void stackLLPushInt(struct stackLL *stack, int v){
 
 /* ******************************************************************************** */
 
-int stackLLPopInt(struct stackLL *stack){
+int stackLLPop(struct stackLL *stack){
     int x;
     struct node *t = stack->head->next;
     stack->head->next = t->next;
