@@ -4,11 +4,12 @@
 
 /* ******************************************************************************** */
 
-struct array getPostfix(){
+struct vector getPostfix(){
     char c;
-    struct stackLL stack = stackLLInit();
+    char elem;
 
-    struct array array = createArray(ARRAY_TYPE_INT);
+    struct stackLL stack = stackLLInit();
+    struct vector *vector = vector_new(sizeof(char));
 
     while(1){
         int readResult = scanf("%1c", &c);
@@ -16,7 +17,8 @@ struct array getPostfix(){
             break;
 
         if(c == ')'){
-            arrayInsert_int(&array, (char)stackLLPopInt(&stack));
+            elem = (char)stackLLPopInt(&stack);
+            vector_push(vector, &elem);           
         }
 
         if(c == '+')
@@ -26,47 +28,52 @@ struct array getPostfix(){
             stackLLPushInt(&stack, (int)c);
 
         while(c >= '0' && c <= '9'){
-            arrayInsert_int(&array, c);
+            vector_push(vector, &c);
             scanf("%1c", &c);
         }
 
-        if(c != '(')
-            arrayInsert_int(&array, ' ');
+        if(c != '('){
+            elem = ' ';
+            vector_push(vector, &elem);
+        }
             
     }
 
-    while(!stackLLIsEmpty(&stack))
-        arrayInsert_int(&array, (char)stackLLPopInt(&stack));
+    while(!stackLLIsEmpty(&stack)){
+        elem = (char)stackLLPopInt(&stack);
+        vector_push(vector, &elem);
+    }
 
-    return array;
+    return *vector;
 }
 
 /* ******************************************************************************** */
 
-int evaluate(struct array *array){
-    char c;
+int evaluate(struct vector *vector){
+    char *c;
     int x;
     int sum = 0;
 
     struct stackLL stack = stackLLInit();
-    for(int i = 0; i < array->size; i++){
-        c = array->elems.i[i];
 
-        if(c == ' ')
+    for(int i = 0; i < vector->length; i++){
+        c = (char*)vector_get(vector, i);
+
+        if(*c == ' ')
             continue;
 
         x = 0;
 
-        if(c == '+')
+        if(*c == '+')
             x = stackLLPopInt(&stack) + stackLLPopInt(&stack); 
 
-        if(c == '*')
+        if(*c == '*')
             x = stackLLPopInt(&stack) * stackLLPopInt(&stack);
 
-        while(c>='0' && c<='9'){
-            x = 10*x + (c-'0');
+        while(*c >= '0' && *c <= '9'){
+            x = 10*x + (*c - '0');
             i++;
-            c = array->elems.i[i];
+            c = (char*)vector_get(vector, i);
         }
         stackLLPushInt(&stack, x);
     }
