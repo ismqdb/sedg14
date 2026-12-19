@@ -4,14 +4,6 @@
 
 /* ******************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdbool.h>
-#include <stdint.h>
-
-/* ******************************************************************************** */
-
 /* Create a new vector */
 struct vector* vector_new(size_t element_size){
     if (element_size == 0)
