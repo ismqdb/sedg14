@@ -10,6 +10,7 @@ add_executable(multi
 )
 
 add_executable(sedg14 main.c 
+    "Snippets/00. includes/container/container.c"
     "Snippets/00. includes/vector/vector.c"
 
     "Snippets/00. includes/node dll/node_dll.c"
