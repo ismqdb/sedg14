@@ -1,101 +1,137 @@
+
 /* ******************************************************************************** */
 
 #include "./13. queueArray.h"
 
 /* ******************************************************************************** */
 
-void queueArrayPutInt(struct queueArray *queue, int v){
-    if(queue->tail == queue->current_size){
-        queue->current_size += queue->chunk_size;
-        queue->data.integer = (int*)realloc(queue->data.integer, queue->current_size*sizeof(int));
-    }
-    queue->data.integer[queue->tail++] = v;
-}
+int queueArrayInit(struct queueArray* queue, size_t elementSize, size_t chunkSize)
+{
+    if (!queue || elementSize == 0 || chunkSize == 0)
+        return 0;
 
-/* ******************************************************************************** */
+    queue->data = NULL;
 
-void queueArrayPutTreeNode(struct queueArray *queue, struct treeNode *v){
-    if(queue->tail == queue->current_size){
-        queue->current_size += queue->chunk_size;
-        queue->data.treeNode = 
-            (struct treeNode**)realloc(
-                queue->data.treeNode, 
-                queue->current_size*sizeof(struct treeNode)
-            );
-    }
-    queue->data.treeNode[queue->tail++] = v;
-}
+    queue->elementSize = elementSize;
+    queue->size = 0;
+    queue->capacity = 0;
+    queue->chunkSize = chunkSize;
 
-/* ******************************************************************************** */
-
-int queueArrayGetInt(struct queueArray *queue){
-    int t = queue->data.integer[queue->head++];
-    if(queue->head == queue->tail){
-        queue->head = 0;
-        queue->tail = 0;
-    }
-    return t;
-}
-
-/* ******************************************************************************** */
-
-struct treeNode* queueArrayGetTreeNode(struct queueArray *queue){
-    struct treeNode *t = queue->data.treeNode[queue->head++];
-    if(queue->head == queue->tail){
-        queue->head = 0;
-        queue->tail = 0;
-    }
-    return t;
-}
-
-/* ******************************************************************************** */
-
-struct queueArray queueArrayInit(enum treeNodeType type, int size){
-    struct queueArray queue;
-    queue.chunk_size = 25;
-    queue.current_size = 0;
-    queue.type = type;
-
-    queue.current_size = size;
-
-    switch(type){
-        case STACK_TYPE_TREE:
-            queue.data.integer = (int*)malloc(queue.current_size*sizeof(int));
-        break;
-
-        case TREE_NODE_TYPE_TREE:
-            queue.data.treeNode = (struct treeNode**)malloc(
-                queue.current_size*sizeof(struct treeNode)
-            );
-        break;
-    }
-
-    queue.head = 0;
-    queue.tail = 0;
-    return queue;
-}
-
-/* ******************************************************************************** */
-
-int queueArrayIsEmpty(struct queueArray *queue){
-    return queue->head == queue->tail;
-}
-
-/* ******************************************************************************** */
-
-void queueArrayDeinit(struct queueArray *queue){
     queue->head = 0;
     queue->tail = 0;
 
-    switch(queue->type){
-        case STACK_TYPE_TREE:
-            free(queue->data.integer);
-        break;
+    return 1;
+}
 
-        case TREE_NODE_TYPE_TREE:
-            free(queue->data.treeNode);
-        break;
+/* ******************************************************************************** */
+
+int queueArrayPut(struct queueArray* queue, const void* element)
+{
+    if (!queue || !element || queue->elementSize == 0)
+        return 0;
+
+    if (queue->size == queue->capacity) {
+
+        if (queue->chunkSize > SIZE_MAX - queue->capacity)
+            return 0;
+
+        size_t newCapacity = queue->capacity + queue->chunkSize;
+
+        if (newCapacity > SIZE_MAX / queue->elementSize)
+            return 0;
+
+        void* newData = malloc(newCapacity * queue->elementSize);
+
+        if (!newData)
+            return 0;
+
+        for (size_t i = 0; i < queue->size; i++) {
+
+            size_t index = (queue->head + i) % queue->capacity;
+
+            memcpy(
+                (char*)newData + i * queue->elementSize,
+                (char*)queue->data + index * queue->elementSize,
+                queue->elementSize
+            );
+        }
+
+        free(queue->data);
+
+        queue->data = newData;
+        queue->capacity = newCapacity;
+
+        queue->head = 0;
+        queue->tail = queue->size;
     }
+
+    memcpy(
+        (char*)queue->data + queue->tail * queue->elementSize,
+        element,
+        queue->elementSize
+    );
+
+    queue->tail = (queue->tail + 1) % queue->capacity;
+    queue->size++;
+
+    return 1;
+}
+
+/* ******************************************************************************** */
+
+int queueArrayGet(struct queueArray* queue, void* element)
+{
+    if (!queue || !element || queue->size == 0)
+        return 0;
+
+    memcpy(
+        element,
+        (char*)queue->data + queue->head * queue->elementSize,
+        queue->elementSize
+    );
+
+    queue->head = (queue->head + 1) % queue->capacity;
+    queue->size--;
+
+    return 1;
+}
+
+/* ******************************************************************************** */
+
+void queueArrayDeinit(struct queueArray* queue)
+{
+    if (!queue)
+        return;
+
+    free(queue->data);
+
+    queue->data = NULL;
+
+    queue->size = 0;
+    queue->capacity = 0;
+
+    queue->head = 0;
+    queue->tail = 0;
+}
+
+/* ******************************************************************************** */
+
+int queueArrayIsEmpty(struct queueArray* queue)
+{
+    if (!queue)
+        return 1;
+
+    return queue->size == 0;
+}
+
+/* ******************************************************************************** */
+
+size_t queueArraySize(struct queueArray* queue)
+{
+    if (!queue)
+        return 0;
+
+    return queue->size;
 }
 
 /* ******************************************************************************** */

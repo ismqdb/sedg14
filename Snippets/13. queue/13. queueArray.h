@@ -1,3 +1,4 @@
+
 /* ******************************************************************************** */
 
 #pragma once
@@ -5,45 +6,39 @@
 /* ******************************************************************************** */
 
 #include <stdlib.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
 
 /* ******************************************************************************** */
 
-#include "../00. includes/treeNodeDataType.h"
 #include "../00. includes/tree node/treeNode.h"
 
 /* ******************************************************************************** */
 
 struct queueArray {
-    enum treeNodeType type;
-    union {
-        int* integer;
-        struct treeNode **treeNode;
-    } data;
-    int head;
-    int tail;
-    int chunk_size;
-    int current_size;
+    void* data;
+
+    size_t elementSize;
+    size_t size;
+    size_t capacity;
+    size_t chunkSize;
+
+    size_t head;
+    size_t tail;
 };
 
 /* ******************************************************************************** */
 
-void queueArrayPutInt(struct queueArray*, int);
+int queueArrayInit(struct queueArray*, size_t, size_t);
 
 /* ******************************************************************************** */
 
-void queueArrayPutTreeNode(struct queueArray*, struct treeNode*);
+int queueArrayPut(struct queueArray*, const void*);
 
 /* ******************************************************************************** */
 
-int queueArrayGetInt(struct queueArray*);
-
-/* ******************************************************************************** */
-
-struct treeNode* queueArrayGetTreeNode(struct queueArray*);
-
-/* ******************************************************************************** */
-
-struct queueArray queueArrayInit(enum treeNodeType, int);
+int queueArrayGet(struct queueArray*, void*);
 
 /* ******************************************************************************** */
 
@@ -52,5 +47,9 @@ void queueArrayDeinit(struct queueArray*);
 /* ******************************************************************************** */
 
 int queueArrayIsEmpty(struct queueArray*);
+
+/* ******************************************************************************** */
+
+size_t queueArraySize(struct queueArray*);
 
 /* ******************************************************************************** */

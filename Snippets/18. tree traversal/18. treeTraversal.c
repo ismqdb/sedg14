@@ -4,21 +4,25 @@
 
 /* ******************************************************************************** */
 
-void levelOrder(struct treeNode *t){
-    struct queueArray queue = queueArrayInit(TREE_NODE_TYPE_TREE, 50);
+void levelOrder(struct treeNode* t){
+    struct queueArray queue;
 
-    queueArrayPutTreeNode(&queue, t);
+    if (!queueArrayInit(&queue, sizeof(struct treeNode*), 50))
+        return;
 
-    while(!queueArrayIsEmpty(&queue)){
-        t = queueArrayGetTreeNode(&queue);
-        
+    if (t != NULL)
+        queueArrayPut(&queue, &t);
+
+    while (!queueArrayIsEmpty(&queue)) {
+        queueArrayGet(&queue, &t);
+
         visitTreeNode(t);
 
-        if(t->left != NULL)
-            queueArrayPutTreeNode(&queue, t->left);
+        if (t->left != NULL)
+            queueArrayPut(&queue, &t->left);
 
-        if(t->right != NULL)
-            queueArrayPutTreeNode(&queue, t->right);
+        if (t->right != NULL)
+            queueArrayPut(&queue, &t->right);
     }
 
     queueArrayDeinit(&queue);
