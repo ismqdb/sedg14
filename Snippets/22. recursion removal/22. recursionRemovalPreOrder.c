@@ -1,11 +1,13 @@
+
 /* ******************************************************************************** */
 
 #include "./22. recursionRemovalPreOrder.h"
 
 /* ******************************************************************************** */
 
-void preOrderRR0(struct treeNode *t){
-    if(t != NULL){
+void preOrderRR0(struct treeNode* t)
+{
+    if (t != NULL) {
         visitTreeNode(t);
         preOrderRR0(t->left);
         preOrderRR0(t->right);
@@ -14,78 +16,94 @@ void preOrderRR0(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-void preOrderRR1(struct treeNode *t){
+void preOrderRR1(struct treeNode* t)
+{
     l:
-        if(t == NULL)
+        if (t == NULL)
             goto x;
+
         visitTreeNode(t);
         preOrderRR1(t->left);
         t = t->right;
         goto l;
-    
+
     x:
         ;
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR2(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+void preOrderRR2(struct treeNode* t)
+{
+    struct stackArray stack;
+
+    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+        return;
 
     l:
-        if(t == NULL)
+        if (t == NULL)
             goto s;
+
         visitTreeNode(t);
-        stackArrayPushTreeNode(&stack, t->right);
+        stackArrayPush(&stack, &t->right);
         t = t->left;
         goto l;
 
     s:
-        if(stackArrayIsEmpty(&stack))
+        if (stackArrayIsEmpty(&stack))
             goto x;
-        t = stackArrayPopTreeNode(&stack);
+
+        stackArrayPop(&stack, &t);
         goto l;
 
-    x: 
+    x:
         stackArrayDeinit(&stack);
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR3(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+void preOrderRR3(struct treeNode* t)
+{
+    struct stackArray stack;
+
+    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+        return;
 
     l:
-        while(t != NULL){
+        while (t != NULL) {
             visitTreeNode(t);
-            stackArrayPushTreeNode(&stack, t->right);
+            stackArrayPush(&stack, &t->right);
             t = t->left;
         }
 
-        if(stackArrayIsEmpty(&stack))
+        if (stackArrayIsEmpty(&stack))
             goto x;
 
-        t = stackArrayPopTreeNode(&stack);
+        stackArrayPop(&stack, &t);
         goto l;
 
-    x: 
+    x:
         stackArrayDeinit(&stack);
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR4(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+void preOrderRR4(struct treeNode* t)
+{
+    struct stackArray stack;
 
-    stackArrayPushTreeNode(&stack, t);
+    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+        return;
 
-    while(!stackArrayIsEmpty(&stack)){
-        t = stackArrayPopTreeNode(&stack);
+    stackArrayPush(&stack, &t);
 
-        while(t != NULL){
-           visitTreeNode(t); 
-           stackArrayPushTreeNode(&stack, t->right);
-           t = t->left;
+    while (!stackArrayIsEmpty(&stack)) {
+        stackArrayPop(&stack, &t);
+
+        while (t != NULL) {
+            visitTreeNode(t);
+            stackArrayPush(&stack, &t->right);
+            t = t->left;
         }
     }
 

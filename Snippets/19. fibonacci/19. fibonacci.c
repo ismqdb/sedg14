@@ -37,21 +37,31 @@ int fibonacciRR1(int n){
     if(n <= 1)
         return 1;
     
-    struct stackArray stack = stackArrayInit(STACK_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
 
     for(int i = n; i >= 2; i--)
-        stackArrayPushInt(&stack, i);
+        stackArrayPush(&stack, &i);
 
-    stackArrayPushInt(&stack, 1);
+    int x = 1;
+    stackArrayPush(&stack, &x);
 
     while(stackArraySize(&stack) > 1){
-        int n1 = stackArrayPopInt(&stack);
-        int n2 = stackArrayPopInt(&stack);
+        int n1;
+        int n2; 
+        
+        stackArrayPop(&stack, &n1);
+        stackArrayPop(&stack, &n2);
 
-        stackArrayPushInt(&stack, n1+n2);
+        int n3 = n1+n2;
+
+        stackArrayPush(&stack, &n3);
     }  
 
-    return stackArrayPopInt(&stack);
+    int result;
+    stackArrayPop(&stack, &result);
+
+    return result;
 }
 
 /* ******************************************************************************** */
@@ -63,18 +73,22 @@ int fibonacciRR2(int n){
     if(n <= 1)
         return 1;
     
-    struct stackArray stack = stackArrayInit(STACK_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
+
     int *array = (int*)malloc((n+2)*sizeof(int));
 
     for(int i = n; i >= 2; i--)
-        stackArrayPushInt(&stack, i);
+        stackArrayPush(&stack, &i);
 
-    stackArrayPushInt(&stack, 1);
+    int x = 1;
+    stackArrayPush(&stack, &x);
 
     array[0] = 1;
 
     for(int i = 2; !stackArrayIsEmpty(&stack); i++){
-        int n1 = stackArrayPopInt(&stack);
+        int n1;
+        stackArrayPop(&stack, &n1);
 
         array[i] = n1+array[i-1];
     }  

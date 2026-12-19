@@ -27,20 +27,21 @@ void levelOrder(struct treeNode *t){
 /* ******************************************************************************** */
 
 void preOrder(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
 
-    stackArrayPushTreeNode(&stack, t);
+    stackArrayPush(&stack, t);
 
     while(!stackArrayIsEmpty(&stack)){
-        t = stackArrayPopTreeNode(&stack);
+        stackArrayPop(&stack, t);
 
         visitTreeNode(t);
 
         if(t->right != NULL)
-            stackArrayPushTreeNode(&stack, t->right);
+            stackArrayPush(&stack, t->right);
 
         if(t->left != NULL)
-            stackArrayPushTreeNode(&stack, t->left);
+            stackArrayPush(&stack, t->left);
     }
 
     stackArrayDeinit(&stack);
@@ -49,21 +50,22 @@ void preOrder(struct treeNode *t){
 /* ******************************************************************************** */
 
 void inOrder(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
     struct treeNode *temp;
     
     do {
         if(t->left != NULL){
             temp = t->left;
             t->left = NULL;
-            stackArrayPushTreeNode(&stack, t);
+            stackArrayPush(&stack, t);
             t = temp;
         } else {
             visitTreeNode(t);
-            t = stackArrayPopTreeNode(&stack);
+            stackArrayPop(&stack, t);
             
             if(t->right != NULL){
-                stackArrayPushTreeNode(&stack, t->right);
+                stackArrayPush(&stack, t->right);
                 t->right = NULL;
             }
         }
@@ -76,19 +78,20 @@ void inOrder(struct treeNode *t){
 /* ******************************************************************************** */
 
 void postOrder(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
     struct treeNode *temp;
 
     do {
         if(t->left != NULL && t->right != NULL){
             temp = t->right;
             t->right = NULL;
-            stackArrayPushTreeNode(&stack, t);
-            stackArrayPushTreeNode(&stack, temp);
+            stackArrayPush(&stack, t);
+            stackArrayPush(&stack, temp);
             t = t->left;
         } else {
             visitTreeNode(t);
-            t = stackArrayPopTreeNode(&stack);
+            stackArrayPop(&stack, t);
         }
     } while(!stackArrayIsEmpty(&stack));
 
@@ -100,16 +103,17 @@ void postOrder(struct treeNode *t){
 /* ******************************************************************************** */
 
 void preOrderIterative(struct treeNode *t){
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
 
-    stackArrayPushTreeNode(&stack, t);
+    stackArrayPush(&stack, t);
 
     while(!stackArrayIsEmpty(&stack)){
-        t = stackArrayPopTreeNode(&stack);
+        stackArrayPop(&stack, t);
 
         while(t != NULL){
             visitTreeNode(t);
-            stackArrayPushTreeNode(&stack, t->right);
+            stackArrayPush(&stack, t->right);
             t = t->left;
         }
     }

@@ -15,15 +15,18 @@ enum {noOfElems = 8};
 /* ******************************************************************************** */
 
 void* producer(void *){
-    for(int i = 0; i < noOfElems; i++)
-        stackArrayPushInt(&stack, i*3);
+    for(int i = 0; i < noOfElems; i++){
+        int x = i*3;
+        stackArrayPush(&stack, &x);
+    }
 }
 
 /* ******************************************************************************** */
 
 void* consumer(void *){
     for(int i = 0; i < noOfElems; i++){
-        int x = stackArrayPopInt(&stack);
+        int x;
+        stackArrayPop(&stack, &x);
         printf("%d\n", x);
     }
 }
@@ -31,7 +34,7 @@ void* consumer(void *){
 /* ******************************************************************************** */
 
 int main(){
-    stack = stackArrayInit(STACK_TYPE_INT, 16);
+    stackArrayInit(&stack, sizeof(int), 16);
 
     pthread_t prod;
     pthread_t cons;

@@ -8,7 +8,8 @@ struct treeNode* buildParseTree(){
     struct treeNode *x;
     char c;
 
-    struct stackArray stack = stackArrayInit(TREE_NODE_TYPE_TREE, 50);
+    struct stackArray stack;
+    stackArrayInit(&stack, sizeof(int), 16);
 
     while(1){
         c = getchar();
@@ -23,17 +24,18 @@ struct treeNode* buildParseTree(){
 
         if(c == '+' || c == '*'){
             if(!stackArrayIsEmpty(&stack)){
-                x->right = stackArrayPopTreeNode(&stack);
+                stackArrayPop(&stack, &x->right);
             }
             if(!stackArrayIsEmpty(&stack)){
-                x->left = stackArrayPopTreeNode(&stack);
+                stackArrayPop(&stack, &x->left);
             }
         }
 
-        stackArrayPushTreeNode(&stack, x);
+        stackArrayPush(&stack, &x);
     }
 
-    struct treeNode *returnValue = stackArrayPopTreeNode(&stack);
+    struct treeNode *returnValue;
+    stackArrayPop(&stack, returnValue);
     return returnValue;
 }
 
