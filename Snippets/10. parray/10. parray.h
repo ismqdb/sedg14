@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_10_PARRAY_H
+#define HEADER_10_PARRAY_H
 
 /* ******************************************************************************** */
 
@@ -19,22 +20,26 @@ struct parray {
 
 /* ******************************************************************************** */
 
-struct parray parrayInit(int);
+struct parray parray_init(int);
 
 /* ******************************************************************************** */
 
-void parrayDeinit(struct parray*);
+void parray_deinit(struct parray*);
 
 /* ******************************************************************************** */
 
-void parrayDeleteNext(struct parray*, char);
+void parray_delete_next(struct parray*, char);
 
 /* ******************************************************************************** */
 
-char parrayInsertAfter(struct parray*, char, char);
+char parray_insert_after(struct parray*, char, char);
 
 /* ******************************************************************************** */
 
-void parrayPrintAll(struct parray*);
+void parray_print_all(struct parray*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_10_PARRAY_H */
 
 /* ******************************************************************************** */

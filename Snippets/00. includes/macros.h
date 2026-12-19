@@ -1,6 +1,6 @@
 /* ******************************************************************************** */
 
-#define errorAbort(code,text) do { \
+#define error_abort(code,text) do { \
     fprintf (stderr, "%s at \"%s\":%d: %s\n", \
         text, __FILE__, __LINE__, strerror (code)); \
     abort (); \
@@ -8,7 +8,7 @@
 
 /* ******************************************************************************** */
 
-#define errnoAbort(text) do { \
+#define errno_abort(text) do { \
     fprintf (stderr, "%s at \"%s\":%d: %s\n", \
         text, __FILE__, __LINE__, strerror (errno)); \
     abort (); \
@@ -16,7 +16,7 @@
 
 /* ******************************************************************************** */
 
-#define runningTime(function, result) do { \
+#define running_time(function, result) do { \
     clock_t t; \
     double sec;\
     \

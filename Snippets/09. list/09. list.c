@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-struct list listInit(){
+struct list list_init(){
     struct list list;
 
-    list.head = nodeAlloc();
-    list.tail = nodeAlloc();
+    list.head = node_alloc();
+    list.tail = node_alloc();
 
     list.head->next = list.tail;
     list.tail->next = list.tail;
@@ -18,19 +18,19 @@ struct list listInit(){
 
 /* ******************************************************************************** */
 
-void listDeleteNext(struct node *t){
+void list_delete_next(struct node *t){
     struct node *x = t->next;
     t->next = t->next->next;
-    nodeDealloc(x);
+    node_dealloc(x);
 }
 
 /* ******************************************************************************** */
 
-struct node* listInsertAfter(int v, struct node *t){
+struct node* list_insert_after(int v, struct node *t){
     if(t == NULL)
         return NULL;
 
-    struct node *x = nodeAlloc();
+    struct node *x = node_alloc();
     x->key = v;
     x->next = t->next;
     t->next = x;
@@ -39,7 +39,7 @@ struct node* listInsertAfter(int v, struct node *t){
 
 /* ******************************************************************************** */
 
-struct node* listMoveNextToFront(struct list *list, struct node *t){
+struct node* list_move_next_to_front(struct list *list, struct node *t){
     struct node *temp = t->next;
     t->next = t->next->next;
     
@@ -50,7 +50,7 @@ struct node* listMoveNextToFront(struct list *list, struct node *t){
 
 /* ******************************************************************************** */
 
-void listExchange(struct node *t, struct node *u){
+void list_exchange(struct node *t, struct node *u){
     struct node *temp = t->next;
     
     t->next = t->next->next;

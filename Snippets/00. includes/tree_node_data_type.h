@@ -1,12 +1,16 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef TREENODEDATATYPE_H
+#define TREENODEDATATYPE_H
+
 
 /* ******************************************************************************** */
 
-enum treeNodeType{
+enum tree_node_type{
     STACK_TYPE_TREE,
     TREE_NODE_TYPE_TREE
 };
 
 /* ******************************************************************************** */
+
+#endif /* TREENODEDATATYPE_H */

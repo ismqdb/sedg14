@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-void shellSort(int array[], int size){
+void shell_sort(int array[], int size){
     int i;
     int j;
     int h;

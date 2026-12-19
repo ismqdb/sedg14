@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_12_STACK_PA_H
+#define HEADER_12_STACK_PA_H
 
 /* ******************************************************************************** */
 
@@ -13,30 +14,34 @@
 
 /* ******************************************************************************** */
 
-struct stackPA {
-    struct node **keyArray;
+struct stack_pa {
+    struct node **key_array;
     int *next;
     int current, head, tail;
 };
 
 /* ******************************************************************************** */
 
-struct stackPA stackPAInit(int);
+struct stack_pa stack_pa_init(int);
 
 /* ******************************************************************************** */
 
-void stackPADeinit(struct stackPA*);
+void stack_pa_deinit(struct stack_pa*);
 
 /* ******************************************************************************** */
 
-void stackPAPush(struct stackPA*, int);
+void stack_pa_push(struct stack_pa*, int);
 
 /* ******************************************************************************** */
 
-struct node* stackPAPop(struct stackPA*);
+struct node* stack_pa_pop(struct stack_pa*);
 
 /* ******************************************************************************** */
 
-int stackPAIsEmpty(struct stackPA*);
+int stack_pa_is_empty(struct stack_pa*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_12_STACK_PA_H */
 
 /* ******************************************************************************** */

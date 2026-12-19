@@ -5,40 +5,40 @@
 
 /* ******************************************************************************** */
 
-void inOrderRR0(struct treeNode* t)
+void in_order_rr0(struct tree_node* t)
 {
     if (t != NULL) {
-        inOrderRR0(t->left);
-        visitTreeNode(t);
-        inOrderRR0(t->right);
+        in_order_rr0(t->left);
+        visit_tree_node(t);
+        in_order_rr0(t->right);
     }
 }
 
 /* ******************************************************************************** */
 
-void inOrderRR1(struct treeNode* t)
+void in_order_rr1(struct tree_node* t)
 {
-    struct stackArray stack;
+    struct stack_array stack;
 
-    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
     l:
         if (t == NULL)
             goto r;
 
-        stackArrayPush(&stack, &t);
+        stack_array_push(&stack, &t);
         t = t->left;
         goto l;
 
     r:
-        if (!stackArrayPop(&stack, &t))
+        if (!stack_array_pop(&stack, &t))
             goto x;
 
-        visitTreeNode(t);
+        visit_tree_node(t);
 
         if (t->right == NULL) {
-            if (stackArrayIsEmpty(&stack))
+            if (stack_array_is_empty(&stack))
                 goto x;
         }
         else {
@@ -49,7 +49,7 @@ void inOrderRR1(struct treeNode* t)
         goto r;
 
     x:
-        stackArrayDeinit(&stack);
+        stack_array_deinit(&stack);
         return;
 }
 

@@ -8,21 +8,21 @@
 
 /* ******************************************************************************** */
 
-#include "Snippets/23. sort/23. qsort.h"
+#include "Snippets/23. sort/23. q_sort.h"
 
 /* ******************************************************************************** */
 
 int main(){
-    enum {noOfElems = 10};
+    enum {no_of_elems = 10};
 
-    int array[noOfElems] = {
+    int array[no_of_elems] = {
         1, 5, 3, 7, 9, 
         10, 11, 0, 9, 2
     };
 
-    quicksort(array, 0, noOfElems-1);
+    quicksort(array, 0, no_of_elems-1);
 
-    for(int i = 0; i < noOfElems; i++)
+    for(int i = 0; i < no_of_elems; i++)
         printf("%d\n", array[i]);
 }
 

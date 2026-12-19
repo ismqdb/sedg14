@@ -8,7 +8,7 @@ void mark(int position, int size){}
 
 /* ******************************************************************************** */
 
-int rulerMarkHeight(int num){
+int ruler_mark_height(int num){
     if(num < 1)
         return 1;
 
@@ -24,7 +24,7 @@ int rulerMarkHeight(int num){
 
 /* ******************************************************************************** */
 
-void ruleLevelOrder(int left, int right, int tree_height){
+void rule_level_order(int left, int right, int tree_height){
     for(int i = 1, j = 1; i <= tree_height; i++, j <<= 1)
         for(int t = 0; t <= (left + right)/j; t++)
             mark(left + j + t * (j+j), i);
@@ -32,33 +32,33 @@ void ruleLevelOrder(int left, int right, int tree_height){
 
 /* ******************************************************************************** */
 
-void rulePreOrder(int left, int right, int height){
+void rule_pre_order(int left, int right, int height){
     int middle = (left+right)/2;
 
     if(height > 0){
         mark(middle, height);
-        rulePreOrder(left, middle, height-1);
-        rulePreOrder(middle, right, height-1);
+        rule_pre_order(left, middle, height-1);
+        rule_pre_order(middle, right, height-1);
     }
 }
 
 /* ******************************************************************************** */
 
-void ruleInOrder(int left, int right, int height){
+void rule_in_order(int left, int right, int height){
     int middle = (left+right)/2;
 
     if(height > 0){
-        ruleInOrder(left, middle, height-1);
+        rule_in_order(left, middle, height-1);
         mark(middle, height);
-        ruleInOrder(middle, right, height-1);
+        rule_in_order(middle, right, height-1);
     }
 }
 
 /* ******************************************************************************** */
 
-void ruleIterative(int left, int right, int height){
+void rule_iterative(int left, int right, int height){
     for(int i = 1; i <= (right-left); i++)
-        mark(i, rulerMarkHeight(i));
+        mark(i, ruler_mark_height(i));
 }
 
 /* ******************************************************************************** */

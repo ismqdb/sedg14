@@ -1,20 +1,25 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_19_FIBONACCI_H
+#define HEADER_19_FIBONACCI_H
 
 /* ******************************************************************************** */
 
-#include "../12. stack/12. stackArray.h"
+#include "../12. stack/12. stack_array.h"
 
 /* ******************************************************************************** */
 
-int fibonacciRecursive(int);
-int fibonacciIterative(int);
+int fibonacci_recursive(int);
+int fibonacci_iterative(int);
 
 /* ******************************************************************************** */
 
-int fibonacciRR1(int);
-int fibonaccIRR2(int);
-int fibonaccIRR3(int);
+int fibonacci_rr1(int);
+int fibonacc_irr2(int);
+int fibonacc_irr3(int);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_19_FIBONACCI_H */
 
 /* ******************************************************************************** */

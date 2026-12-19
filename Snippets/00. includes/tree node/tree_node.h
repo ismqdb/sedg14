@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef TREE_NODE_H
+#define TREE_NODE_H
 
 /* ******************************************************************************** */
 
@@ -13,46 +14,50 @@
 
 /* ******************************************************************************** */
 
-struct treeNode {
+struct tree_node {
     char info;
-    struct treeNode* left;
-    struct treeNode* right;
+    struct tree_node* left;
+    struct tree_node* right;
 };
 
 /* ******************************************************************************** */
 
-struct tnodePair {
-    struct treeNode *node;
+struct tnode_pair {
+    struct tree_node *node;
     int index;
 };
 
 /* ******************************************************************************** */
 
-struct treeNode* treeNodeInit();
-struct treeNode* treeNodeInitChar(char);
+struct tree_node* tree_node_init();
+struct tree_node* tree_node_init_char(char);
 
 /* ******************************************************************************** */
 
-void treeNodeDeinit(struct treeNode*);
+void tree_node_deinit(struct tree_node*);
 
 /* ******************************************************************************** */
 
-int binaryTreeDrawRecursive(struct treeNode*, struct tnodePair**, int, int);
+int binary_tree_draw_recursive(struct tree_node*, struct tnode_pair**, int, int);
 
 /* ******************************************************************************** */
 
-void externalPathLenTreeNode(struct treeNode*, int, int*);
+void external_path_len_tree_node(struct tree_node*, int, int*);
 
 /* ******************************************************************************** */
 
-int binaryTreeDrawRecursiveDriver();
+int binary_tree_draw_recursive_driver();
 
 /* ******************************************************************************** */
 
-void visitTreeNode(struct treeNode*);
+void visit_tree_node(struct tree_node*);
 
 /* ******************************************************************************** */
 
-int tnodePairCompare(const void*, const void*);
+int tnode_pair_compare(const void*, const void*);
+
+/* ******************************************************************************** */
+
+#endif /* TREE_NODE_H */
 
 /* ******************************************************************************** */

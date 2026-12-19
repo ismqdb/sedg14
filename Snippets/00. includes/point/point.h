@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef POINT_H
+#define POINT_H
 
 /* ******************************************************************************** */
 
@@ -19,22 +20,26 @@ struct point {
 
 /* ******************************************************************************** */
 
-struct point makePoint(int x, int y);
+struct point make_point(int x, int y);
 
 /* ******************************************************************************** */
 
-int isSamePoint(struct point*, struct point*);
+int is_same_point(struct point*, struct point*);
 
 /* ******************************************************************************** */
 
-struct point *middlePoint(struct point*, struct point*);
+struct point *middle_point(struct point*, struct point*);
 
 /* ******************************************************************************** */
 
-void drawPoint(struct point*);
+void draw_point(struct point*);
 
 /* ******************************************************************************** */
 
-void lineSegment(struct point*, struct point*);
+void line_segment(struct point*, struct point*);
+
+/* ******************************************************************************** */
+
+#endif /* POINT_H */
 
 /* ******************************************************************************** */

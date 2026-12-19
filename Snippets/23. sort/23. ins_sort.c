@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-void insertionSort(int array[], int size){
+void insertion_sort(int array[], int size){
     for(int i = 1; i < size; i++){
         int k = i;
         int temp = array[k];
@@ -19,7 +19,7 @@ void insertionSort(int array[], int size){
 
 /* ******************************************************************************** */
 
-void insertionSortLargeRecord(int array[], int indexes[], int size){
+void insertion_sort_large_record(int array[], int indexes[], int size){
     int v;
     int j;
 
@@ -40,7 +40,7 @@ void insertionSortLargeRecord(int array[], int indexes[], int size){
 
 /* ******************************************************************************** */
 
-void insertionSortPointers(int array[], int *indexes[], int size){
+void insertion_sort_pointers(int array[], int *indexes[], int size){
     int *v;
     int j;
 

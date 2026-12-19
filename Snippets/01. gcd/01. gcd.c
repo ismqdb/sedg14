@@ -30,7 +30,7 @@ unsigned long gcd(unsigned long u, unsigned long v){
 
 /* ******************************************************************************** */
 
-unsigned long gcdRecursive(unsigned long *u, unsigned long *v){
+unsigned long gcd_recursive(unsigned long *u, unsigned long *v){
     unsigned long t;
 
     *u = abs(*u);
@@ -40,14 +40,14 @@ unsigned long gcdRecursive(unsigned long *u, unsigned long *v){
         if(*u < *v)
             swap(u, v);
         *u %= *v;
-        gcdRecursive(u, v);
+        gcd_recursive(u, v);
     }
     return *v;
 }
 
 /* ******************************************************************************** */
 
-unsigned long gcdMod(unsigned long u, unsigned long v){
+unsigned long gcd_mod(unsigned long u, unsigned long v){
     unsigned long t;
 
     //u = abs(u);
@@ -66,7 +66,7 @@ unsigned long gcdMod(unsigned long u, unsigned long v){
 /* ******************************************************************************** */
 
 unsigned long gcd3(unsigned long x, unsigned long y, unsigned long z){
-    return gcdMod(gcdMod(x,y), z);
+    return gcd_mod(gcd_mod(x,y), z);
 }
 
 /* ******************************************************************************** */

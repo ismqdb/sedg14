@@ -1,4 +1,3 @@
-
 /* ******************************************************************************** */
 
 #ifndef STACK_ARRAY_H
@@ -17,43 +16,43 @@
 
 /* ******************************************************************************** */
 
-struct stackArray {
+struct stack_array {
     void* data;
 
-    size_t elementSize;
+    size_t element_size;
     size_t size;
     size_t capacity;
-    size_t chunkSize;
+    size_t chunk_size;
 
     #ifdef __linux__
-        pthread_mutex_t dataMutex;
-        pthread_cond_t hasDataCondVar;
+        pthread_mutex_t data_mutex;
+        pthread_cond_t has_data_cond_var;
     #endif
 };
 
 /* ******************************************************************************** */
 
-int stackArrayInit(struct stackArray*, size_t, size_t);
+int stack_array_init(struct stack_array*, size_t, size_t);
 
 /* ******************************************************************************** */
 
-int stackArrayPush(struct stackArray*, const void*);
+int stack_array_push(struct stack_array*, const void*);
 
 /* ******************************************************************************** */
 
-int stackArrayPop(struct stackArray*, void*);
+int stack_array_pop(struct stack_array*, void*);
 
 /* ******************************************************************************** */
 
-int stackArrayIsEmpty(struct stackArray*);
+int stack_array_is_empty(struct stack_array*);
 
 /* ******************************************************************************** */
 
-size_t stackArraySize(struct stackArray*);
+size_t stack_array_size(struct stack_array*);
 
 /* ******************************************************************************** */
 
-void stackArrayDeinit(struct stackArray*);
+void stack_array_deinit(struct stack_array*);
 
 /* ******************************************************************************** */
 

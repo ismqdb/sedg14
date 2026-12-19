@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_18_TREE_TRAVERSAL_H
+#define HEADER_18_TREE_TRAVERSAL_H
 
 /* ******************************************************************************** */
 
@@ -18,18 +19,22 @@
 
 /* ******************************************************************************** */
 
-void levelOrder(struct treeNode*);
-void preOrder(struct treeNode*);
-void inOrder(struct treeNode*);
-void postOrder(struct treeNode*);
+void level_order(struct tree_node*);
+void pre_order(struct tree_node*);
+void in_order(struct tree_node*);
+void post_order(struct tree_node*);
 
 /* ******************************************************************************** */
 
-void preOrderIterative(struct treeNode*);
+void pre_order_iterative(struct tree_node*);
 
 /* ******************************************************************************** */
 
-void preOrderRecursive(struct treeNode*);
-void inOrderRecursive(struct treeNode*);
+void pre_order_recursive(struct tree_node*);
+void in_order_recursive(struct tree_node*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_18_TREE_TRAVERSAL_H */
 
 /* ******************************************************************************** */

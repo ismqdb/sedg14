@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-void bubbleSort(int array[], int size){
+void bubble_sort(int array[], int size){
     int temp;
 
     for(int i = size; i >= 1; i--)
@@ -18,7 +18,7 @@ void bubbleSort(int array[], int size){
 
 /* ******************************************************************************** */
 
-void selectionSort(int array[], int size){
+void selection_sort(int array[], int size){
     int min;
     int temp;
 

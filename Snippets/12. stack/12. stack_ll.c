@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-struct stackLL stackLLInit(){
-    struct stackLL stack;
+struct stack_ll stack_ll_init(){
+    struct stack_ll stack;
     
-    stack.head = nodeAlloc();
-    stack.tail = nodeAlloc();
+    stack.head = node_alloc();
+    stack.tail = node_alloc();
 
     stack.head->next = stack.tail;
     stack.head->key = 0;
@@ -19,8 +19,8 @@ struct stackLL stackLLInit(){
 
 /* ******************************************************************************** */
 
-void stackLLPush(struct stackLL *stack, int v){
-    struct node *t = nodeAlloc();
+void stack_ll_push(struct stack_ll *stack, int v){
+    struct node *t = node_alloc();
     t->key = v;
     t->next = stack->head->next;
     stack->head->next = t; 
@@ -28,7 +28,7 @@ void stackLLPush(struct stackLL *stack, int v){
 
 /* ******************************************************************************** */
 
-int stackLLPop(struct stackLL *stack){
+int stack_ll_pop(struct stack_ll *stack){
     int x;
     struct node *t = stack->head->next;
     stack->head->next = t->next;
@@ -39,7 +39,7 @@ int stackLLPop(struct stackLL *stack){
 
 /* ******************************************************************************** */
 
-int stackLLIsEmpty(struct stackLL *stack){
+int stack_ll_is_empty(struct stack_ll *stack){
     return stack->head->next == stack->tail;
 }
 

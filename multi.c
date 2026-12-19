@@ -4,29 +4,29 @@
 
 /* ******************************************************************************** */
 
-#include "Snippets/12. stack/12. stackArray.h"
+#include "Snippets/12. stack/12. stack_array.h"
 
 /* ******************************************************************************** */
 
-struct stackArray stack;
+struct stack_array stack;
 
-enum {noOfElems = 8};
+enum {no_of_elems = 8};
 
 /* ******************************************************************************** */
 
 void* producer(void *){
-    for(int i = 0; i < noOfElems; i++){
+    for(int i = 0; i < no_of_elems; i++){
         int x = i*3;
-        stackArrayPush(&stack, &x);
+        stack_array_push(&stack, &x);
     }
 }
 
 /* ******************************************************************************** */
 
 void* consumer(void *){
-    for(int i = 0; i < noOfElems; i++){
+    for(int i = 0; i < no_of_elems; i++){
         int x;
-        stackArrayPop(&stack, &x);
+        stack_array_pop(&stack, &x);
         printf("%d\n", x);
     }
 }
@@ -34,7 +34,7 @@ void* consumer(void *){
 /* ******************************************************************************** */
 
 int main(){
-    stackArrayInit(&stack, sizeof(int), 16);
+    stack_array_init(&stack, sizeof(int), 16);
 
     pthread_t prod;
     pthread_t cons;

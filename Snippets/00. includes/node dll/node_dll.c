@@ -4,8 +4,8 @@
 
 /* ******************************************************************************** */
 
-struct nodeDLL* nodeDLLAlloc(){
-    return (struct nodeDLL*)malloc(sizeof(struct nodeDLL));
+struct node_dll* node_dll_alloc(){
+    return (struct node_dll*)malloc(sizeof(struct node_dll));
 }
 
 /* ******************************************************************************** */

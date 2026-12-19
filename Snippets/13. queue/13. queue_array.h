@@ -1,7 +1,7 @@
-
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_13_QUEUE_ARRAY_H
+#define HEADER_13_QUEUE_ARRAY_H
 
 /* ******************************************************************************** */
 
@@ -16,13 +16,13 @@
 
 /* ******************************************************************************** */
 
-struct queueArray {
+struct queue_array {
     void* data;
 
-    size_t elementSize;
+    size_t element_size;
     size_t size;
     size_t capacity;
-    size_t chunkSize;
+    size_t chunk_size;
 
     size_t head;
     size_t tail;
@@ -30,26 +30,30 @@ struct queueArray {
 
 /* ******************************************************************************** */
 
-int queueArrayInit(struct queueArray*, size_t, size_t);
+int queue_array_init(struct queue_array*, size_t, size_t);
 
 /* ******************************************************************************** */
 
-int queueArrayPut(struct queueArray*, const void*);
+int queue_array_put(struct queue_array*, const void*);
 
 /* ******************************************************************************** */
 
-int queueArrayGet(struct queueArray*, void*);
+int queue_array_get(struct queue_array*, void*);
 
 /* ******************************************************************************** */
 
-void queueArrayDeinit(struct queueArray*);
+void queue_array_deinit(struct queue_array*);
 
 /* ******************************************************************************** */
 
-int queueArrayIsEmpty(struct queueArray*);
+int queue_array_is_empty(struct queue_array*);
 
 /* ******************************************************************************** */
 
-size_t queueArraySize(struct queueArray*);
+size_t queue_array_size(struct queue_array*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_13_QUEUE_ARRAY_H */
 
 /* ******************************************************************************** */

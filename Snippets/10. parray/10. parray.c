@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-struct parray parrayInit(int size){
+struct parray parray_init(int size){
     struct parray array;
 
     array.key = (char*)malloc(size*sizeof(char));
@@ -22,21 +22,21 @@ struct parray parrayInit(int size){
 
 /* ******************************************************************************** */
 
-void parrayDeinit(struct parray *array){
+void parray_deinit(struct parray *array){
     free(array->key);
     free(array->next);
 }
 
 /* ******************************************************************************** */
 
-void parrayDeleteNext(struct parray *array, char t){
+void parray_delete_next(struct parray *array, char t){
     array->next[t] = array->next[array->next[t]];
 }
 
 /* ******************************************************************************** */
 
-char parrayInsertAfter(struct parray *array, char newValue, char existing){
-    array->key[array->current] = newValue;
+char parray_insert_after(struct parray *array, char new_value, char existing){
+    array->key[array->current] = new_value;
 
     array->next[array->current] = array->next[existing];
     array->next[existing] = array->current;
@@ -46,7 +46,7 @@ char parrayInsertAfter(struct parray *array, char newValue, char existing){
 
 /* ******************************************************************************** */
 
-void parrayPrintAll(struct parray *array){
+void parray_print_all(struct parray *array){
     char x = array->next[array->head];
 
     while(x != array->next[x]){

@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_01_GCD_H
+#define HEADER_01_GCD_H
 
 /* ******************************************************************************** */
 
@@ -17,14 +18,18 @@ unsigned long gcd(unsigned long, unsigned long);
 
 /* ******************************************************************************** */
 
-unsigned long gcdRecursive(unsigned long*, unsigned long*);
+unsigned long gcd_recursive(unsigned long*, unsigned long*);
 
 /* ******************************************************************************** */
 
-unsigned long gcdMod(unsigned long, unsigned long);
+unsigned long gcd_mod(unsigned long, unsigned long);
 
 /* ******************************************************************************** */
 
 unsigned long gcd3(unsigned long, unsigned long, unsigned long);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_01_GCD_H */
 
 /* ******************************************************************************** */

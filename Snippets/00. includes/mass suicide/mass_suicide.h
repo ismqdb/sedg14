@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef MASS_SUICIDE_H
+#define MASS_SUICIDE_H
 
 /* ******************************************************************************** */
 
@@ -13,12 +14,16 @@
 
 /* ******************************************************************************** */
 
-int massSuicideArray(int, int);
-void massSuicideLinkedList(int, int);
+int mass_suicide_array(int, int);
+void mass_suicide_linked_list(int, int);
 
 /* ******************************************************************************** */
 
-void massSuicideRecursiveDriver(int, int);
-int massSuicideRecursive(struct node*, int);
+void mass_suicide_recursive_driver(int, int);
+int mass_suicide_recursive(struct node*, int);
+
+/* ******************************************************************************** */
+
+#endif /* MASS_SUICIDE_H */
 
 /* ******************************************************************************** */

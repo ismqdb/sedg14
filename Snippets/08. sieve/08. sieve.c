@@ -29,7 +29,7 @@ int sieve(int size){
 
 /* ******************************************************************************** */
 
-int sieveUnbounded(){
+int sieve_unbounded(){
     unsigned long i;
     unsigned long j;
 
@@ -45,18 +45,18 @@ int sieveUnbounded(){
             if((i * j) < size)
                 vec[i * j] = 0;
 
-    int biggestIdx = 0;
+    int biggest_idx = 0;
 
     for(i = 1; i < size; i++)
         if(vec[i])
-            biggestIdx = i;
+            biggest_idx = i;
 
-    return biggestIdx;
+    return biggest_idx;
 }
 
 /* ******************************************************************************** */
 
-int sieveOptimized(){
+int sieve_optimized(){
     unsigned long i;
     unsigned long j;
 
@@ -65,12 +65,12 @@ int sieveOptimized(){
     int *lp = (int*)malloc((n+1)*sizeof(int));
     int *pr = (int*)malloc((n+1)*sizeof(int));
 
-    int prCurrent = 0;
+    int pr_current = 0;
 
     for (int i=2; i <= n; ++i) {
         if (lp[i] == 0) {
             lp[i] = i;
-            pr[prCurrent++] = i;
+            pr[pr_current++] = i;
         }
 
         for (int j = 0; i * pr[j] <= n; ++j) {
@@ -81,13 +81,13 @@ int sieveOptimized(){
         }
     }
 
-    int biggestIdx = 0;
+    int biggest_idx = 0;
 
     for(i = 1; i < n; i++)
         if(lp[i])
-            biggestIdx = i;
+            biggest_idx = i;
 
-    return biggestIdx;
+    return biggest_idx;
 }
 
 /* ******************************************************************************** */

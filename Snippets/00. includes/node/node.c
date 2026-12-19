@@ -4,13 +4,13 @@
 
 /* ******************************************************************************** */
 
-struct node* nodeAlloc(){
+struct node* node_alloc(){
     return (struct node*)malloc(sizeof(struct node*));
 }
 
 /* ******************************************************************************** */
 
-struct node* nodeAllocInt(int value){
+struct node* node_alloc_int(int value){
     struct node *n = (struct node*)malloc(sizeof(struct node*));
     n->key = value;
     return n;
@@ -18,7 +18,7 @@ struct node* nodeAllocInt(int value){
 
 /* ******************************************************************************** */
 
-void nodeDealloc(struct node *node){
+void node_dealloc(struct node *node){
     if(node != NULL)
         free(node);
 }

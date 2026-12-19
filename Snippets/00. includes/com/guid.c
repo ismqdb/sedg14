@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-int isEqualGUID(REFIID a, REFIID b){
+int is_equal_guid(REFIID a, REFIID b){
     return memcmp(a, b, sizeof(GUID)) == 0;
 }
 

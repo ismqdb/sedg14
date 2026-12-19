@@ -5,25 +5,25 @@
 
 /* ******************************************************************************** */
 
-void preOrderRR0(struct treeNode* t)
+void pre_order_rr0(struct tree_node* t)
 {
     if (t != NULL) {
-        visitTreeNode(t);
-        preOrderRR0(t->left);
-        preOrderRR0(t->right);
+        visit_tree_node(t);
+        pre_order_rr0(t->left);
+        pre_order_rr0(t->right);
     }
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR1(struct treeNode* t)
+void pre_order_rr1(struct tree_node* t)
 {
     l:
         if (t == NULL)
             goto x;
 
-        visitTreeNode(t);
-        preOrderRR1(t->left);
+        visit_tree_node(t);
+        pre_order_rr1(t->left);
         t = t->right;
         goto l;
 
@@ -33,81 +33,81 @@ void preOrderRR1(struct treeNode* t)
 
 /* ******************************************************************************** */
 
-void preOrderRR2(struct treeNode* t)
+void pre_order_rr2(struct tree_node* t)
 {
-    struct stackArray stack;
+    struct stack_array stack;
 
-    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
     l:
         if (t == NULL)
             goto s;
 
-        visitTreeNode(t);
-        stackArrayPush(&stack, &t->right);
+        visit_tree_node(t);
+        stack_array_push(&stack, &t->right);
         t = t->left;
         goto l;
 
     s:
-        if (stackArrayIsEmpty(&stack))
+        if (stack_array_is_empty(&stack))
             goto x;
 
-        stackArrayPop(&stack, &t);
+        stack_array_pop(&stack, &t);
         goto l;
 
     x:
-        stackArrayDeinit(&stack);
+        stack_array_deinit(&stack);
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR3(struct treeNode* t)
+void pre_order_rr3(struct tree_node* t)
 {
-    struct stackArray stack;
+    struct stack_array stack;
 
-    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
     l:
         while (t != NULL) {
-            visitTreeNode(t);
-            stackArrayPush(&stack, &t->right);
+            visit_tree_node(t);
+            stack_array_push(&stack, &t->right);
             t = t->left;
         }
 
-        if (stackArrayIsEmpty(&stack))
+        if (stack_array_is_empty(&stack))
             goto x;
 
-        stackArrayPop(&stack, &t);
+        stack_array_pop(&stack, &t);
         goto l;
 
     x:
-        stackArrayDeinit(&stack);
+        stack_array_deinit(&stack);
 }
 
 /* ******************************************************************************** */
 
-void preOrderRR4(struct treeNode* t)
+void pre_order_rr4(struct tree_node* t)
 {
-    struct stackArray stack;
+    struct stack_array stack;
 
-    if (!stackArrayInit(&stack, sizeof(struct treeNode*), 50))
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
-    stackArrayPush(&stack, &t);
+    stack_array_push(&stack, &t);
 
-    while (!stackArrayIsEmpty(&stack)) {
-        stackArrayPop(&stack, &t);
+    while (!stack_array_is_empty(&stack)) {
+        stack_array_pop(&stack, &t);
 
         while (t != NULL) {
-            visitTreeNode(t);
-            stackArrayPush(&stack, &t->right);
+            visit_tree_node(t);
+            stack_array_push(&stack, &t->right);
             t = t->left;
         }
     }
 
-    stackArrayDeinit(&stack);
+    stack_array_deinit(&stack);
 }
 
 /* ******************************************************************************** */

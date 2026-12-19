@@ -4,11 +4,11 @@
 
 /* ******************************************************************************** */
 
-struct listDL listDLInit(){
-    struct listDL list;
+struct list_dl list_dl_init(){
+    struct list_dl list;
 
-    list.head = nodeDLLAlloc();
-    list.tail = nodeDLLAlloc();
+    list.head = node_dll_alloc();
+    list.tail = node_dll_alloc();
 
     list.head->prev = list.head;
     list.head->next = list.tail;
@@ -19,15 +19,15 @@ struct listDL listDLInit(){
 
 /* ******************************************************************************** */
 
-void listDLDeinit(struct listDL *list){
+void list_dl_deinit(struct list_dl *list){
     free(list->head);
     free(list->tail);
 }
 
 /* ******************************************************************************** */
 
-struct nodeDLL* listDLInsertAfter(struct nodeDLL *node, int value){
-    struct nodeDLL *new = nodeDLLAlloc();
+struct node_dll* list_dl_insert_after(struct node_dll *node, int value){
+    struct node_dll *new = node_dll_alloc();
     new->key = value;
 
     new->next = node->next;
@@ -39,7 +39,7 @@ struct nodeDLL* listDLInsertAfter(struct nodeDLL *node, int value){
 
 /* ******************************************************************************** */
 
-void listDLRemoveNext(struct nodeDLL *node){
+void list_dl_remove_next(struct node_dll *node){
     node->next = node->next->next;
     node->next->prev = node;
 }

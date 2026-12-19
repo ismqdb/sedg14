@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_22_PRE_ORDER_RR_H
+#define HEADER_22_PRE_ORDER_RR_H
 
 /* ******************************************************************************** */
 
@@ -15,10 +16,14 @@
 
 /* ******************************************************************************** */
 
-void preOrderRR0(struct treeNode*);
-void preOrderRR1(struct treeNode*);
-void preOrderRR2(struct treeNode*);
-void preOrderRR3(struct treeNode*);
-void preOrderRR4(struct treeNode*);
+void pre_order_rr0(struct tree_node*);
+void pre_order_rr1(struct tree_node*);
+void pre_order_rr2(struct tree_node*);
+void pre_order_rr3(struct tree_node*);
+void pre_order_rr4(struct tree_node*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_22_PRE_ORDER_RR_H */
 
 /* ******************************************************************************** */

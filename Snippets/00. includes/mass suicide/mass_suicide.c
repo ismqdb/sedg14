@@ -4,7 +4,7 @@
 
 /* ******************************************************************************** */
 
-int massSuicideArray(int n, int m){
+int mass_suicide_array(int n, int m){
     if(n <= 0 || m <= 0)
         return -1;
 
@@ -13,32 +13,32 @@ int massSuicideArray(int n, int m){
 
     int *array = (int*)malloc(n*sizeof(int));
 
-    int noOfDead = 0;
-    int currentCount;
+    int no_of_dead = 0;
+    int current_count;
 
     for(int i = 0; i < n; i++)
         array[i] = 1;
 
     int i = 0;
 
-    while(noOfDead < (n-1)){
-        currentCount = 0;
+    while(no_of_dead < (n-1)){
+        current_count = 0;
         int idx;
 
         while(1){
-            if(currentCount == m){
+            if(current_count == m){
                 idx = i-1;
                 break;
             }
             if(i == n)
                 i = 0;
             if(array[i++] == 1)
-                currentCount++;
+                current_count++;
         }
 
         printf("%d ", idx);
         array[idx] = 0;
-        noOfDead++;
+        no_of_dead++;
     }
 
     for(int i = 0; i < n; i++)
@@ -51,7 +51,7 @@ int massSuicideArray(int n, int m){
 
 /* ******************************************************************************** */
 
-void massSuicideLinkedList(int n, int m){
+void mass_suicide_linked_list(int n, int m){
     if(n <= 0 || m <= 0)
         return;
 
@@ -61,12 +61,12 @@ void massSuicideLinkedList(int n, int m){
     int i;
     struct node *head;
 
-    struct node *t = nodeAlloc();
+    struct node *t = node_alloc();
     t->key = 0;
     head = t;
 
     for(i = 1; i < n; i++){
-        t->next = nodeAlloc();
+        t->next = node_alloc();
         t = t->next;
         t->key = i;
     }
@@ -87,28 +87,28 @@ void massSuicideLinkedList(int n, int m){
 
 /* ******************************************************************************** */
 
-void massSuicideRecursiveDriver(int n, int m){
+void mass_suicide_recursive_driver(int n, int m){
     int i;
     struct node *head;
 
-    struct node *t = nodeAlloc();
+    struct node *t = node_alloc();
     t->key = 0;
     head = t;
 
     for(i = 1; i < n; i++){
-        t->next = nodeAlloc();
+        t->next = node_alloc();
         t = t->next;
         t->key = i;
     }
     t->next = head;
 
-    massSuicideRecursive(t, 5);    
+    mass_suicide_recursive(t, 5);    
     putchar(10);
 }
 
 /* ******************************************************************************** */
 
-int massSuicideRecursive(struct node *t, int m){
+int mass_suicide_recursive(struct node *t, int m){
     if(t != t->next){
         struct node *head;
 
@@ -120,7 +120,7 @@ int massSuicideRecursive(struct node *t, int m){
         t->next = t->next->next;
         free(head);
 
-        massSuicideRecursive(t, m);
+        mass_suicide_recursive(t, m);
     }
 }
 

@@ -10,16 +10,16 @@ int convert(){
     int pow = 1;
 
     int chunk = 5;
-    int currentSize = 0;
+    int current_size = 0;
 
     char* ptr = (char*)malloc(chunk);
-    currentSize = chunk;
+    current_size = chunk;
     int i;
 
-    for(i = 0; i < currentSize; i++){
-        if(i == (currentSize-1)){
-            ptr = (char*)realloc(ptr, currentSize+chunk);
-            currentSize += chunk;
+    for(i = 0; i < current_size; i++){
+        if(i == (current_size-1)){
+            ptr = (char*)realloc(ptr, current_size+chunk);
+            current_size += chunk;
         }
 
         scanf("%1c", &c);

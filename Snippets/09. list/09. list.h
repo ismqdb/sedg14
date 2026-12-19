@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_09_LIST_H
+#define HEADER_09_LIST_H
 
 /* ******************************************************************************** */
 
@@ -20,22 +21,26 @@ struct list {
 
 /* ******************************************************************************** */
 
-struct list listInit();
+struct list list_init();
 
 /* ******************************************************************************** */
 
-void listDeleteNext(struct node*);
+void list_delete_next(struct node*);
 
 /* ******************************************************************************** */
 
-struct node* listInsertAfter(int, struct node*);
+struct node* list_insert_after(int, struct node*);
 
 /* ******************************************************************************** */
 
-struct node* listMoveNextToFront(struct list*, struct node*);
+struct node* list_move_next_to_front(struct list*, struct node*);
 
 /* ******************************************************************************** */
 
-void listExchange(struct node*, struct node*);
+void list_exchange(struct node*, struct node*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_09_LIST_H */
 
 /* ******************************************************************************** */

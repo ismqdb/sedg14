@@ -36,7 +36,7 @@ void sort3(int a[], int n){
 
 /* ******************************************************************************** */
 
-void sort3Driver(){
+void sort3_driver(){
     int n;
     int i;
     int a[maxn];

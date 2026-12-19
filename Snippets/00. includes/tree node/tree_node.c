@@ -4,28 +4,28 @@
 
 /* ******************************************************************************** */
 
-struct treeNode* treeNodeInit(){
-    struct treeNode *n = (struct treeNode*)malloc(sizeof(struct treeNode));
+struct tree_node* tree_node_init(){
+    struct tree_node *n = (struct tree_node*)malloc(sizeof(struct tree_node));
     return n;
 };
 
 /* ******************************************************************************** */
 
-struct treeNode* treeNodeInitChar(char c){
-    struct treeNode *n = (struct treeNode*)malloc(sizeof(struct treeNode));
+struct tree_node* tree_node_init_char(char c){
+    struct tree_node *n = (struct tree_node*)malloc(sizeof(struct tree_node));
     n->info = c;
     return n;
 };
 
 /* ******************************************************************************** */
 
-void treeNodeDeinit(struct treeNode *n){
+void tree_node_deinit(struct tree_node *n){
     free(n);
 }
 
 /* ******************************************************************************** */
 
-void visitTreeNode(struct treeNode *t){
+void visit_tree_node(struct tree_node *t){
     if(t == NULL)
         return;
     
@@ -35,18 +35,18 @@ void visitTreeNode(struct treeNode *t){
 
 /* ******************************************************************************** */
 
-int tnodePairCompare(const void *t1, const void *t2){
-    struct tnodePair *d1 = *(struct tnodePair**)t1;
-    struct tnodePair *d2 = *(struct tnodePair**)t2;
+int tnode_pair_compare(const void *t1, const void *t2){
+    struct tnode_pair *d1 = *(struct tnode_pair**)t1;
+    struct tnode_pair *d2 = *(struct tnode_pair**)t2;
 
     return d1->index > d2->index;
 }
 
 /* ******************************************************************************** */
 
-int binaryTreeDrawRecursive(
-    struct treeNode* t, 
-    struct tnodePair **pairs, 
+int binary_tree_draw_recursive(
+    struct tree_node* t, 
+    struct tnode_pair **pairs, 
     int left, 
     int right
 ){
@@ -55,7 +55,7 @@ int binaryTreeDrawRecursive(
     if(t == NULL)
         return -1;
     else {
-        struct tnodePair *x = (struct tnodePair*)malloc(sizeof(struct tnodePair));
+        struct tnode_pair *x = (struct tnode_pair*)malloc(sizeof(struct tnode_pair));
         x->node = t;
         x->index = (left+right)/2;
         pairs[current++] = x;
@@ -63,12 +63,12 @@ int binaryTreeDrawRecursive(
 
     if(t->left != NULL){
         int middle = (left+right)/2;
-        binaryTreeDrawRecursive(t->left, pairs, left, middle);
+        binary_tree_draw_recursive(t->left, pairs, left, middle);
     }
 
     if(t->right != NULL){
         int middle = (left+right)/2;
-        binaryTreeDrawRecursive(t->right, pairs, middle, right);
+        binary_tree_draw_recursive(t->right, pairs, middle, right);
     }
 
     return current;
@@ -76,38 +76,38 @@ int binaryTreeDrawRecursive(
 
 /* ******************************************************************************** */
 
-void externalPathLenTreeNode(struct treeNode *t, int level, int *len){
+void external_path_len_tree_node(struct tree_node *t, int level, int *len){
     if(t->left || t->right)
         level++;
 
     if(t->left)
-        externalPathLenTreeNode(t->left, level, len);
+        external_path_len_tree_node(t->left, level, len);
     else
         len += level;
 
     if(t->right)
-        externalPathLenTreeNode(t->right, level, len);
+        external_path_len_tree_node(t->right, level, len);
     else
         len += level;
 }
 
 /* ******************************************************************************** */
 
-int binaryTreeDrawRecursiveDriver(){
-    int screenWidth = 80;
+int binary_tree_draw_recursive_driver(){
+    int screen_width = 80;
 
-    struct treeNode *t = buildParseTree();
+    struct tree_node *t = build_parse_tree();
     
-    struct tnodePair **pairs = 
-        (struct tnodePair**)calloc(20, sizeof(struct tnodePair**));
+    struct tnode_pair **pairs = 
+        (struct tnode_pair**)calloc(20, sizeof(struct tnode_pair**));
 
-    int k = binaryTreeDrawRecursive(t, pairs, 0, screenWidth);
+    int k = binary_tree_draw_recursive(t, pairs, 0, screen_width);
 
-    qsort(pairs, k, sizeof(struct tnodePair*), tnodePairCompare);
+    qsort(pairs, k, sizeof(struct tnode_pair*), tnode_pair_compare);
 
     putchar(10);
 
-    for(int pos = 0, printed = 0; pos < screenWidth; pos++){
+    for(int pos = 0, printed = 0; pos < screen_width; pos++){
         if(pairs[printed] == NULL)
             continue;
 

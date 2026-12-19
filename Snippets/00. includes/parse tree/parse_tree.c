@@ -4,12 +4,12 @@
 
 /* ******************************************************************************** */
 
-struct treeNode* buildParseTree(){
-    struct treeNode *x;
+struct tree_node* build_parse_tree(){
+    struct tree_node *x;
     char c;
 
-    struct stackArray stack;
-    stackArrayInit(&stack, sizeof(int), 16);
+    struct stack_array stack;
+    stack_array_init(&stack, sizeof(int), 16);
 
     while(1){
         c = getchar();
@@ -20,23 +20,23 @@ struct treeNode* buildParseTree(){
         if(c == '(' || c == ')' || c == ' ')
             continue;
 
-        x = treeNodeInitChar(c);
+        x = tree_node_init_char(c);
 
         if(c == '+' || c == '*'){
-            if(!stackArrayIsEmpty(&stack)){
-                stackArrayPop(&stack, &x->right);
+            if(!stack_array_is_empty(&stack)){
+                stack_array_pop(&stack, &x->right);
             }
-            if(!stackArrayIsEmpty(&stack)){
-                stackArrayPop(&stack, &x->left);
+            if(!stack_array_is_empty(&stack)){
+                stack_array_pop(&stack, &x->left);
             }
         }
 
-        stackArrayPush(&stack, &x);
+        stack_array_push(&stack, &x);
     }
 
-    struct treeNode *returnValue;
-    stackArrayPop(&stack, returnValue);
-    return returnValue;
+    struct tree_node *return_value;
+    stack_array_pop(&stack, return_value);
+    return return_value;
 }
 
 /* ******************************************************************************** */

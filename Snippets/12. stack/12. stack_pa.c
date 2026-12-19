@@ -4,10 +4,10 @@
 
 /* ******************************************************************************** */
 
-struct stackPA stackPAInit(int size){
-    struct stackPA stack;
+struct stack_pa stack_pa_init(int size){
+    struct stack_pa stack;
 
-    stack.keyArray = malloc(size*sizeof(struct node*));
+    stack.key_array = malloc(size*sizeof(struct node*));
     stack.next = (int*)malloc(size*sizeof(int));
 
     stack.head = 0;
@@ -22,9 +22,9 @@ struct stackPA stackPAInit(int size){
 
 /* ******************************************************************************** */
 
-void stackPAPush(struct stackPA *stack, int v){
-    struct node *new = nodeAllocInt(v);
-    stack->keyArray[stack->current] = new;
+void stack_pa_push(struct stack_pa *stack, int v){
+    struct node *new = node_alloc_int(v);
+    stack->key_array[stack->current] = new;
 
     stack->next[stack->current] = stack->next[stack->head];
     stack->next[stack->head] = stack->current;
@@ -34,17 +34,17 @@ void stackPAPush(struct stackPA *stack, int v){
 
 /* ******************************************************************************** */
 
-int stackPAIsEmpty(struct stackPA *stack){
+int stack_pa_is_empty(struct stack_pa *stack){
     return stack->current == 2;
 }
 
 /* ******************************************************************************** */
 
-struct node* stackPAPop(struct stackPA *stack){
-    if(stackPAIsEmpty(stack))
+struct node* stack_pa_pop(struct stack_pa *stack){
+    if(stack_pa_is_empty(stack))
         return NULL;
 
-    struct node *ret = stack->keyArray[stack->next[stack->head]];
+    struct node *ret = stack->key_array[stack->next[stack->head]];
 
     stack->current = stack->next[stack->head];
     stack->next[stack->head] = stack->next[stack->current];
@@ -55,7 +55,7 @@ struct node* stackPAPop(struct stackPA *stack){
 
 /* ******************************************************************************** */
 
-void stackPADeinit(struct stackPA *stack){
+void stack_pa_deinit(struct stack_pa *stack){
     stack->next[stack->head] = 0;
     stack->next[stack->tail] = 0;
 
@@ -63,7 +63,7 @@ void stackPADeinit(struct stackPA *stack){
     stack->tail = 0;
     stack->current = 0;
 
-    free(stack->keyArray);
+    free(stack->key_array);
 }
 
 /* ******************************************************************************** */

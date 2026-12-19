@@ -1,32 +1,37 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef HEADER_09_LIST_DL_H
+#define HEADER_09_LIST_DL_H
 
 /* ******************************************************************************** */
 
-#include "../00. includes/node DLL/node_dll.h"
+#include "../00. includes/node dll/node_dll.h"
 
 /* ******************************************************************************** */
 
-struct listDL {
-    struct nodeDLL *head;
-    struct nodeDLL *tail;
+struct list_dl {
+    struct node_dll *head;
+    struct node_dll *tail;
 };
 
 /* ******************************************************************************** */
 
-struct listDL listDLInit();
+struct list_dl list_dl_init();
 
 /* ******************************************************************************** */
 
-void listDLDeinit(struct listDL*);
+void list_dl_deinit(struct list_dl*);
 
 /* ******************************************************************************** */
 
-struct nodeDLL* listDLInsertAfter(struct nodeDLL*, int);
+struct node_dll* list_dl_insert_after(struct node_dll*, int);
 
 /* ******************************************************************************** */
 
-void listDLRemoveNext(struct nodeDLL*);
+void list_dl_remove_next(struct node_dll*);
+
+/* ******************************************************************************** */
+
+#endif /* HEADER_09_LIST_DL_H */
 
 /* ******************************************************************************** */

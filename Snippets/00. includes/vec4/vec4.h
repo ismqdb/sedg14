@@ -1,6 +1,7 @@
 /* ******************************************************************************** */
 
-#pragma once
+#ifndef VEC4_H
+#define VEC4_H
 
 /* ******************************************************************************** */
 
@@ -9,24 +10,24 @@
 
 /* ******************************************************************************** */
 
-struct vec4 createVec4(float, float, float, float);
+struct vec4 create_vec4(float, float, float, float);
 
 /* ******************************************************************************** */
 
-struct vec4 addVec(struct vec4, struct vec4);
-struct vec4 subVec(struct vec4, struct vec4);
+struct vec4 add_vec(struct vec4, struct vec4);
+struct vec4 sub_vec(struct vec4, struct vec4);
 
 /* ******************************************************************************** */
 
 float magnitude(struct vec4);
 struct vec4 normalize(struct vec4);
-struct vec4 scalarMul(struct vec4, int);
+struct vec4 scalar_mul(struct vec4, int);
 
 /* ******************************************************************************** */
 
-struct vec4 componentProduct(struct vec4, struct vec4);
-float dotProduct(struct vec4, struct vec4);
-struct vec4 crossProduct(struct vec4, struct vec4);
+struct vec4 component_product(struct vec4, struct vec4);
+float dot_product(struct vec4, struct vec4);
+struct vec4 cross_product(struct vec4, struct vec4);
 
 /* ******************************************************************************** */
 
@@ -36,5 +37,9 @@ struct vec4 {
     float z;
     float w;
 };
+
+/* ******************************************************************************** */
+
+#endif /* VEC4_H */
 
 /* ******************************************************************************** */

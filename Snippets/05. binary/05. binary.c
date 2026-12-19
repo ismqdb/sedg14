@@ -6,17 +6,17 @@
 
 int binary(int num){
     int *ptr = (int*)malloc(sizeof(int));
-    int currentSize = 1;
+    int current_size = 1;
     for(int i = 0; num>0; i++){
         *(ptr+i) = num%2;
         num/=2;
-        currentSize++;
-        ptr = (int*)realloc(ptr, currentSize*sizeof(int));
+        current_size++;
+        ptr = (int*)realloc(ptr, current_size*sizeof(int));
     }
-    currentSize--;
+    current_size--;
 
-    while(currentSize-->0)
-        printf("%d", *(ptr+currentSize));
+    while(current_size-->0)
+        printf("%d", *(ptr+current_size));
         
     free(ptr);
     putchar(10);

@@ -4,8 +4,8 @@
 
 /* ******************************************************************************** */
 
-struct queueLL queueLLInit(){
-    struct queueLL queue;
+struct queue_ll queue_ll_init(){
+    struct queue_ll queue;
     queue.head = NULL;
 
     return queue;
@@ -13,8 +13,8 @@ struct queueLL queueLLInit(){
 
 /* ******************************************************************************** */
 
-void queueLLPut(struct queueLL *queue, int value){
-    struct node *item = nodeAlloc();
+void queue_ll_put(struct queue_ll *queue, int value){
+    struct node *item = node_alloc();
     struct node **p = &queue->head;
 
     if(queue->head == NULL){
@@ -30,7 +30,7 @@ void queueLLPut(struct queueLL *queue, int value){
 
 /* ******************************************************************************** */
 
-struct node* queueLLGet(struct queueLL *queue){
+struct node* queue_ll_get(struct queue_ll *queue){
     struct node *item = queue->head;
 
     queue->head = queue->head->next;
@@ -39,7 +39,7 @@ struct node* queueLLGet(struct queueLL *queue){
 
 /* ******************************************************************************** */
 
-int queueLLIsEmpty(struct queueLL *queue){
+int queue_ll_is_empty(struct queue_ll *queue){
     return queue->head == NULL;
 }
 
