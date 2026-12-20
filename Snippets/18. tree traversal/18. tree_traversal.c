@@ -34,99 +34,137 @@ void pre_order(struct tree_node *t){
     struct stack_array stack;
     stack_array_init(&stack, sizeof(int), 16);
 
-    stack_array_push(&stack, t);
+    struct container *container = &stack.base;
 
-    while(!stack_array_is_empty(&stack)){
-        stack_array_pop(&stack, t);
+    container_put(container, t);
+
+    while(!container_is_empty(container)){
+        container_get(container, t);
 
         visit_tree_node(t);
 
         if(t->right != NULL)
-            stack_array_push(&stack, t->right);
+            container_put(container, t->right);
 
         if(t->left != NULL)
-            stack_array_push(&stack, t->left);
+            container_put(container, t->left);
     }
 
-    stack_array_deinit(&stack);
+    container_deinit(container);
 }
 
 /* ******************************************************************************** */
 
-void in_order(struct tree_node *t){
+void in_order(struct tree_node* t)
+{
     struct stack_array stack;
-    stack_array_init(&stack, sizeof(int), 16);
-    struct tree_node *temp;
-    
-    do {
-        if(t->left != NULL){
-            temp = t->left;
-            t->left = NULL;
-            stack_array_push(&stack, t);
-            t = temp;
-        } else {
-            visit_tree_node(t);
-            stack_array_pop(&stack, t);
-            
-            if(t->right != NULL){
-                stack_array_push(&stack, t->right);
-                t->right = NULL;
+
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 16))
+        return;
+
+    struct container* container = &stack.base;
+
+    while (t != NULL || !container_is_empty(container)) {
+        while (t != NULL) {
+            if (!container_put(container, &t)) {
+                container_deinit(container);
+                return;
             }
-        }
-    } while(!stack_array_is_empty(&stack));
 
-    visit_tree_node(t);
-    stack_array_deinit(&stack);
-}
-
-/* ******************************************************************************** */
-
-void post_order(struct tree_node *t){
-    struct stack_array stack;
-    stack_array_init(&stack, sizeof(int), 16);
-    struct tree_node *temp;
-
-    do {
-        if(t->left != NULL && t->right != NULL){
-            temp = t->right;
-            t->right = NULL;
-            stack_array_push(&stack, t);
-            stack_array_push(&stack, temp);
             t = t->left;
-        } else {
-            visit_tree_node(t);
-            stack_array_pop(&stack, t);
         }
-    } while(!stack_array_is_empty(&stack));
 
-    visit_tree_node(t);
+        container_get(container, &t);
 
-    stack_array_deinit(&stack);
+        visit_tree_node(t);
+
+        t = t->right;
+    }
+
+    container_deinit(container);
 }
 
 /* ******************************************************************************** */
 
-void pre_order_iterative(struct tree_node *t){
+void post_order(struct tree_node* t)
+{
     struct stack_array stack;
-    stack_array_init(&stack, sizeof(int), 16);
+    struct stack_array output;
 
-    stack_array_push(&stack, t);
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 16))
+        return;
 
-    while(!stack_array_is_empty(&stack)){
-        stack_array_pop(&stack, t);
+    if (!stack_array_init(&output, sizeof(struct tree_node*), 16)) {
+        container_deinit(&stack.base);
+        return;
+    }
 
-        while(t != NULL){
+    struct container* container = &stack.base;
+    struct container* result = &output.base;
+
+    if (t != NULL)
+        container_put(container, &t);
+
+    while (!container_is_empty(container)) {
+        container_get(container, &t);
+
+        if (!container_put(result, &t)) {
+            container_deinit(container);
+            container_deinit(result);
+            return;
+        }
+
+        if (t->left != NULL)
+            container_put(container, &t->left);
+
+        if (t->right != NULL)
+            container_put(container, &t->right);
+    }
+
+    while (!container_is_empty(result)) {
+        container_get(result, &t);
+        visit_tree_node(t);
+    }
+
+    container_deinit(container);
+    container_deinit(result);
+}
+
+/* ******************************************************************************** */
+
+void pre_order_iterative(struct tree_node* t)
+{
+    struct stack_array stack;
+
+    if (!stack_array_init(&stack, sizeof(struct tree_node*), 16))
+        return;
+
+    struct container* container = &stack.base;
+
+    if (t != NULL)
+        container_put(container, &t);
+
+    while (!container_is_empty(container)) {
+        container_get(container, &t);
+
+        while (t != NULL) {
             visit_tree_node(t);
-            stack_array_push(&stack, t->right);
+
+            if (t->right != NULL)
+                container_put(container, &t->right);
+
             t = t->left;
         }
     }
+
+    container_deinit(container);
 }
 
 /* ******************************************************************************** */
 
-void pre_order_recursive(struct tree_node *t){
-    if(t != NULL){
+void pre_order_recursive(struct tree_node* t)
+{
+    if (t != NULL) {
         visit_tree_node(t);
         pre_order_recursive(t->left);
         pre_order_recursive(t->right);
@@ -135,8 +173,9 @@ void pre_order_recursive(struct tree_node *t){
 
 /* ******************************************************************************** */
 
-void in_order_recursive(struct tree_node *t){
-    if(t != NULL){
+void in_order_recursive(struct tree_node* t)
+{
+    if (t != NULL) {
         in_order_recursive(t->left);
         visit_tree_node(t);
         in_order_recursive(t->right);

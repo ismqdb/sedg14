@@ -40,24 +40,29 @@ void pre_order_rr2(struct tree_node* t)
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
+    struct container* container = &stack.base;
+
     l:
         if (t == NULL)
             goto s;
 
         visit_tree_node(t);
-        stack_array_push(&stack, &t->right);
+
+        if (!container_put(container, &t->right))
+            goto x;
+
         t = t->left;
         goto l;
 
     s:
-        if (stack_array_is_empty(&stack))
+        if (container_is_empty(container))
             goto x;
 
-        stack_array_pop(&stack, &t);
+        container_get(container, &t);
         goto l;
 
     x:
-        stack_array_deinit(&stack);
+        container_deinit(container);
 }
 
 /* ******************************************************************************** */
@@ -69,21 +74,26 @@ void pre_order_rr3(struct tree_node* t)
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
+    struct container* container = &stack.base;
+
     l:
         while (t != NULL) {
             visit_tree_node(t);
-            stack_array_push(&stack, &t->right);
+
+            if (!container_put(container, &t->right))
+                goto x;
+
             t = t->left;
         }
 
-        if (stack_array_is_empty(&stack))
+        if (container_is_empty(container))
             goto x;
 
-        stack_array_pop(&stack, &t);
+        container_get(container, &t);
         goto l;
 
     x:
-        stack_array_deinit(&stack);
+        container_deinit(container);
 }
 
 /* ******************************************************************************** */
@@ -95,19 +105,27 @@ void pre_order_rr4(struct tree_node* t)
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
-    stack_array_push(&stack, &t);
+    struct container* container = &stack.base;
 
-    while (!stack_array_is_empty(&stack)) {
-        stack_array_pop(&stack, &t);
+    if (t != NULL && !container_put(container, &t))
+        goto x;
+
+    while (!container_is_empty(container)) {
+        container_get(container, &t);
 
         while (t != NULL) {
             visit_tree_node(t);
-            stack_array_push(&stack, &t->right);
+
+            if (t->right != NULL &&
+                !container_put(container, &t->right))
+                goto x;
+
             t = t->left;
         }
     }
 
-    stack_array_deinit(&stack);
+    x:
+        container_deinit(container);
 }
 
 /* ******************************************************************************** */

@@ -11,6 +11,8 @@ struct tree_node* build_parse_tree(){
     struct stack_array stack;
     stack_array_init(&stack, sizeof(int), 16);
 
+    struct container *container = &stack.base;
+
     while(1){
         c = getchar();
 
@@ -23,19 +25,19 @@ struct tree_node* build_parse_tree(){
         x = tree_node_init_char(c);
 
         if(c == '+' || c == '*'){
-            if(!stack_array_is_empty(&stack)){
-                stack_array_pop(&stack, &x->right);
+            if(!container_is_empty(container)){
+                container_get(container, &x->right);
             }
-            if(!stack_array_is_empty(&stack)){
-                stack_array_pop(&stack, &x->left);
+            if(!container_is_empty(container)){
+                container_get(container, &x->left);
             }
         }
 
-        stack_array_push(&stack, &x);
+        container_put(container, &x);
     }
 
     struct tree_node *return_value;
-    stack_array_pop(&stack, return_value);
+    container_get(container, &return_value);
     return return_value;
 }
 

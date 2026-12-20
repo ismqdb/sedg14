@@ -24,26 +24,32 @@ void post_order_rr1(struct tree_node* t)
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 50))
         return;
 
+    struct container* container = &stack.base;
+
     l:
         if (t == NULL)
             goto r;
 
-        stack_array_push(&stack, &t);
+        if (!container_put(container, &t))
+            goto x;
+
         t = t->left;
         goto l;
 
     r:
-        if (!stack_array_pop(&stack, &t))
+        if (!container_get(container, &t))
             goto x;
 
         if (t->right == NULL) {
-            if (stack_array_is_empty(&stack)) {
+            if (container_is_empty(container)) {
                 visit_tree_node(t);
                 goto x;
             }
         }
         else {
-            stack_array_push(&stack, &t);
+            if (!container_put(container, &t))
+                goto x;
+
             temp = t->right;
             t->right = NULL;
             t = temp;
@@ -54,7 +60,7 @@ void post_order_rr1(struct tree_node* t)
         goto r;
 
     x:
-        stack_array_deinit(&stack);
+        container_deinit(container);
         return;
 }
 

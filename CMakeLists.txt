@@ -6,6 +6,7 @@ enable_testing()
 
 add_executable(multi 
     multi.c
+    "Snippets/00. includes/container/container.c"
     "Snippets/12. stack/12. stack_array.c"
 )
 

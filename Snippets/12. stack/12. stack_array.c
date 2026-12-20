@@ -1,218 +1,175 @@
+/* ******************************************************************************** */
+
+#include "./12. stack_array.h"
 
 /* ******************************************************************************** */
 
-#include "12. stack_array.h"
+static int stack_array_put_impl(
+    struct container* container,
+    const void* element
+);
+
+static int stack_array_get_impl(
+    struct container* container,
+    void* element
+);
+
+static int stack_array_is_empty_impl(
+    struct container* container
+);
+
+static size_t stack_array_size_impl(
+    struct container* container
+);
+
+static void stack_array_deinit_impl(
+    struct container* container
+);
 
 /* ******************************************************************************** */
 
-int stack_array_init(struct stack_array* stack, size_t element_size, size_t chunk_size){
-    if (!stack || element_size == 0 || chunk_size == 0)
+static const struct container_vtable stack_array_vtable = {
+    .put = stack_array_put_impl,
+    .get = stack_array_get_impl,
+    .is_empty = stack_array_is_empty_impl,
+    .size = stack_array_size_impl,
+    .deinit = stack_array_deinit_impl
+};
+
+/* ******************************************************************************** */
+
+int stack_array_init(
+    struct stack_array* stack,
+    size_t element_size,
+    size_t chunk_size
+) {
+    if (stack == NULL || element_size == 0 || chunk_size == 0)
         return 0;
 
+    stack->base.vtable = &stack_array_vtable;
+
     stack->data = NULL;
+
     stack->element_size = element_size;
     stack->size = 0;
     stack->capacity = 0;
     stack->chunk_size = chunk_size;
 
-    #ifdef __linux__
-
-        if (pthread_mutex_init(&stack->data_mutex, NULL) != 0)
-            return 0;
-
-        if (pthread_cond_init(&stack->has_data_cond_var, NULL) != 0) {
-            pthread_mutex_destroy(&stack->data_mutex);
-            return 0;
-        }
-
-    #endif
-
     return 1;
 }
 
-
 /* ******************************************************************************** */
 
-int stack_array_push(struct stack_array* stack, const void* element){
-    if (!stack || !element)
+static int stack_array_put_impl(
+    struct container* container,
+    const void* element
+) {
+    if (container == NULL || element == NULL)
         return 0;
 
-    #ifdef __linux__
-        pthread_mutex_lock(&stack->data_mutex);
-    #endif
+    struct stack_array* stack = (struct stack_array*)container;
 
     if (stack->size == stack->capacity) {
-
-        if (stack->chunk_size > SIZE_MAX - stack->capacity)
-            goto failure;
+        if (stack->capacity > SIZE_MAX - stack->chunk_size)
+            return 0;
 
         size_t new_capacity = stack->capacity + stack->chunk_size;
 
         if (new_capacity > SIZE_MAX / stack->element_size)
-            goto failure;
+            return 0;
 
         void* new_data = realloc(
             stack->data,
             new_capacity * stack->element_size
         );
 
-        if (!new_data)
-            goto failure;
+        if (new_data == NULL)
+            return 0;
 
         stack->data = new_data;
         stack->capacity = new_capacity;
     }
 
-    void* destination =
-        (char*)stack->data +
+    void* destination = (char*)stack->data +
         stack->size * stack->element_size;
 
     memcpy(destination, element, stack->element_size);
 
     stack->size++;
 
-    #ifdef __linux__
-        pthread_cond_signal(&stack->has_data_cond_var);
-        pthread_mutex_unlock(&stack->data_mutex);
-    #endif
-
     return 1;
-
-failure:
-
-    #ifdef __linux__
-        pthread_mutex_unlock(&stack->data_mutex);
-    #endif
-
-    return 0;
 }
 
 /* ******************************************************************************** */
 
-int stack_array_pop(struct stack_array* stack, void* element){
-    if (!stack || !element)
+static int stack_array_get_impl(
+    struct container* container,
+    void* element
+) {
+    if (container == NULL || element == NULL)
         return 0;
 
-    #ifdef __linux__
-        pthread_mutex_lock(&stack->data_mutex);
-    #endif
+    struct stack_array* stack = (struct stack_array*)container;
 
-    if (stack->size == 0) {
-
-        #ifdef __linux__
-            pthread_mutex_unlock(&stack->data_mutex);
-        #endif
-
+    if (stack->size == 0)
         return 0;
-    }
 
     stack->size--;
 
-    void* source =
-        (char*)stack->data +
+    void* source = (char*)stack->data +
         stack->size * stack->element_size;
 
     memcpy(element, source, stack->element_size);
 
-    #ifdef __linux__
-        pthread_mutex_unlock(&stack->data_mutex);
-    #endif
-
     return 1;
 }
 
 /* ******************************************************************************** */
 
-#ifdef __linux__
-
-int stack_array_wait_pop(struct stack_array* stack, void* element){
-    if (!stack || !element)
-        return 0;
-
-    pthread_mutex_lock(&stack->data_mutex);
-
-    while (stack->size == 0) {
-        pthread_cond_wait(
-            &stack->has_data_cond_var,
-            &stack->data_mutex
-        );
-    }
-
-    stack->size--;
-
-    void* source =
-        (char*)stack->data +
-        stack->size * stack->element_size;
-
-    memcpy(element, source, stack->element_size);
-
-    pthread_mutex_unlock(&stack->data_mutex);
-
-    return 1;
-}
-
-#endif
-
-/* ******************************************************************************** */
-
-int stack_array_is_empty(struct stack_array* stack){
-    if (!stack)
+static int stack_array_is_empty_impl(
+    struct container* container
+) {
+    if (container == NULL)
         return 1;
 
-    #ifdef __linux__
-        pthread_mutex_lock(&stack->data_mutex);
-    #endif
+    struct stack_array* stack = (struct stack_array*)container;
 
-    int empty = (stack->size == 0);
-
-    #ifdef __linux__
-        pthread_mutex_unlock(&stack->data_mutex);
-    #endif
-
-    return empty;
+    return stack->size == 0;
 }
 
 /* ******************************************************************************** */
 
-size_t stack_array_size(struct stack_array* stack){
-    if (!stack)
+static size_t stack_array_size_impl(
+    struct container* container
+) {
+    if (container == NULL)
         return 0;
 
-    #ifdef __linux__
-        pthread_mutex_lock(&stack->data_mutex);
-    #endif
+    struct stack_array* stack = (struct stack_array*)container;
 
-    size_t size = stack->size;
-
-    #ifdef __linux__
-        pthread_mutex_unlock(&stack->data_mutex);
-    #endif
-
-    return size;
+    return stack->size;
 }
 
 /* ******************************************************************************** */
 
-void stack_array_deinit(struct stack_array* stack){
-    if (!stack)
+static void stack_array_deinit_impl(
+    struct container* container
+) {
+    if (container == NULL)
         return;
 
-    #ifdef __linux__
-        pthread_mutex_lock(&stack->data_mutex);
-    #endif
+    struct stack_array* stack = (struct stack_array*)container;
 
     free(stack->data);
 
     stack->data = NULL;
+
+    stack->element_size = 0;
     stack->size = 0;
     stack->capacity = 0;
+    stack->chunk_size = 0;
 
-    #ifdef __linux__
-        pthread_mutex_unlock(&stack->data_mutex);
-
-        pthread_cond_destroy(&stack->has_data_cond_var);
-        pthread_mutex_destroy(&stack->data_mutex);
-    #endif
+    stack->base.vtable = NULL;
 }
 
 /* ******************************************************************************** */
