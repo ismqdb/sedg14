@@ -1,22 +1,23 @@
 /* ******************************************************************************** */
 
-#ifndef HEADER_13_QUEUE_ARRAY_H
-#define HEADER_13_QUEUE_ARRAY_H
+#ifndef QUEUE_ARRAY_H
+#define QUEUE_ARRAY_H
 
 /* ******************************************************************************** */
 
-#include <stdlib.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdint.h>
 
 /* ******************************************************************************** */
 
-#include "../00. includes/tree node/tree_node.h"
+#include "../00. includes/container/container.h"
 
 /* ******************************************************************************** */
 
 struct queue_array {
+    struct container base;
+
     void* data;
 
     size_t element_size;
@@ -30,30 +31,14 @@ struct queue_array {
 
 /* ******************************************************************************** */
 
-int queue_array_init(struct queue_array*, size_t, size_t);
+int queue_array_init(
+    struct queue_array* queue,
+    size_t element_size,
+    size_t chunk_size
+);
 
 /* ******************************************************************************** */
 
-int queue_array_put(struct queue_array*, const void*);
-
-/* ******************************************************************************** */
-
-int queue_array_get(struct queue_array*, void*);
-
-/* ******************************************************************************** */
-
-void queue_array_deinit(struct queue_array*);
-
-/* ******************************************************************************** */
-
-int queue_array_is_empty(struct queue_array*);
-
-/* ******************************************************************************** */
-
-size_t queue_array_size(struct queue_array*);
-
-/* ******************************************************************************** */
-
-#endif /* HEADER_13_QUEUE_ARRAY_H */
+#endif
 
 /* ******************************************************************************** */

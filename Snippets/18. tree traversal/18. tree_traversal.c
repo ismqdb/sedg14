@@ -2,6 +2,7 @@
 
 #include "./18. tree_traversal.h"
 
+
 /* ******************************************************************************** */
 
 void level_order(struct tree_node* t){
@@ -10,22 +11,24 @@ void level_order(struct tree_node* t){
     if (!queue_array_init(&queue, sizeof(struct tree_node*), 50))
         return;
 
-    if (t != NULL)
-        queue_array_put(&queue, &t);
+    struct container* container = &queue.base;
 
-    while (!queue_array_is_empty(&queue)) {
-        queue_array_get(&queue, &t);
+    if (t != NULL)
+        container_put(container, &t);
+
+    while (!container_is_empty(container)) {
+        container_get(container, &t);
 
         visit_tree_node(t);
 
         if (t->left != NULL)
-            queue_array_put(&queue, &t->left);
+            container_put(container, &t->left);
 
         if (t->right != NULL)
-            queue_array_put(&queue, &t->right);
+            container_put(container, &t->right);
     }
 
-    queue_array_deinit(&queue);
+    container_deinit(container);
 }
 
 /* ******************************************************************************** */
