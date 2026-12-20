@@ -4,36 +4,36 @@
 
 /* ******************************************************************************** */
 
-static int stack_array_put_impl(
+static int stack_array_push(
     struct container* container,
     const void* element
 );
 
-static int stack_array_get_impl(
+static int stack_array_pop(
     struct container* container,
     void* element
 );
 
-static int stack_array_is_empty_impl(
+static int stack_array_is_empty(
     struct container* container
 );
 
-static size_t stack_array_size_impl(
+static size_t stack_array_size(
     struct container* container
 );
 
-static void stack_array_deinit_impl(
+static void stack_array_deinit(
     struct container* container
 );
 
 /* ******************************************************************************** */
 
 static const struct container_vtable stack_array_vtable = {
-    .put = stack_array_put_impl,
-    .get = stack_array_get_impl,
-    .is_empty = stack_array_is_empty_impl,
-    .size = stack_array_size_impl,
-    .deinit = stack_array_deinit_impl
+    .put = stack_array_push,
+    .get = stack_array_pop,
+    .is_empty = stack_array_is_empty,
+    .size = stack_array_size,
+    .deinit = stack_array_deinit
 };
 
 /* ******************************************************************************** */
@@ -60,7 +60,7 @@ int stack_array_init(
 
 /* ******************************************************************************** */
 
-static int stack_array_put_impl(
+static int stack_array_push(
     struct container* container,
     const void* element
 ) {
@@ -102,7 +102,7 @@ static int stack_array_put_impl(
 
 /* ******************************************************************************** */
 
-static int stack_array_get_impl(
+static int stack_array_pop(
     struct container* container,
     void* element
 ) {
@@ -126,7 +126,7 @@ static int stack_array_get_impl(
 
 /* ******************************************************************************** */
 
-static int stack_array_is_empty_impl(
+static int stack_array_is_empty(
     struct container* container
 ) {
     if (container == NULL)
@@ -139,7 +139,7 @@ static int stack_array_is_empty_impl(
 
 /* ******************************************************************************** */
 
-static size_t stack_array_size_impl(
+static size_t stack_array_size(
     struct container* container
 ) {
     if (container == NULL)
@@ -152,7 +152,7 @@ static size_t stack_array_size_impl(
 
 /* ******************************************************************************** */
 
-static void stack_array_deinit_impl(
+static void stack_array_deinit(
     struct container* container
 ) {
     if (container == NULL)
