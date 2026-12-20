@@ -58,8 +58,7 @@ void pre_order(struct tree_node *t){
 
 /* ******************************************************************************** */
 
-void in_order(struct tree_node* t)
-{
+void in_order(struct tree_node* t){
     struct stack_array stack;
 
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 16))
@@ -89,8 +88,7 @@ void in_order(struct tree_node* t)
 
 /* ******************************************************************************** */
 
-void post_order(struct tree_node* t)
-{
+void post_order(struct tree_node* t){
     struct stack_array stack;
     struct stack_array output;
 
@@ -135,8 +133,7 @@ void post_order(struct tree_node* t)
 
 /* ******************************************************************************** */
 
-void pre_order_iterative(struct tree_node* t)
-{
+void pre_order_iterative(struct tree_node* t){
     struct stack_array stack;
 
     if (!stack_array_init(&stack, sizeof(struct tree_node*), 16))
@@ -165,8 +162,7 @@ void pre_order_iterative(struct tree_node* t)
 
 /* ******************************************************************************** */
 
-void pre_order_recursive(struct tree_node* t)
-{
+void pre_order_recursive(struct tree_node* t){
     if (t != NULL) {
         visit_tree_node(t);
         pre_order_recursive(t->left);
@@ -176,8 +172,7 @@ void pre_order_recursive(struct tree_node* t)
 
 /* ******************************************************************************** */
 
-void in_order_recursive(struct tree_node* t)
-{
+void in_order_recursive(struct tree_node* t){
     if (t != NULL) {
         in_order_recursive(t->left);
         visit_tree_node(t);
