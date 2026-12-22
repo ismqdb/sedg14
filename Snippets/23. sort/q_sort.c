@@ -39,13 +39,13 @@ int partition(int array[], int left, int right){
 
 /* ******************************************************************************** */
 
-void quicksort(int array[], int left, int right){
+void q_sort(int array[], int left, int right){
     int i;
 
     if(right > left){
         i = partition(array, left, right);
-        quicksort(array, left, i-1);
-        quicksort(array, i+1, right);
+        q_sort(array, left, i-1);
+        q_sort(array, i+1, right);
     }
 }
 

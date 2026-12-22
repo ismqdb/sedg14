@@ -20,7 +20,7 @@ int main(){
         10, 11, 0, 9, 2
     };
 
-    quicksort(array, 0, no_of_elems-1);
+    q_sort(array, 0, no_of_elems-1);
 
     for(int i = 0; i < no_of_elems; i++)
         printf("%d\n", array[i]);
